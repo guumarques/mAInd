@@ -4,3 +4,7 @@ uvicorn>=0.30
 python-dotenv>=1.0
 pytest>=8.0
 httpx>=0.27
+
+# segurança (detector de crise)
+scikit-learn>=1.5
+joblib>=1.3
