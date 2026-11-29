@@ -12,7 +12,7 @@ from sklearn.metrics import accuracy_score, classification_report
 # CAMINHOS E CONFIGURAÇÕES
 # ============================================================
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 DATA_PATH = BASE_DIR / "data" / "processed" / "dataset_modelo.csv"
 

@@ -9,7 +9,7 @@ import pandas as pd
 # CAMINHOS
 # ============================================================
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 MODELS_DIR = BASE_DIR / "models"
 
 CAMINHO_DEPRESSAO = MODELS_DIR / "modelo_depressao.joblib"

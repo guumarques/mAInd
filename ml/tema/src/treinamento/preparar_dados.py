@@ -3,7 +3,7 @@ import pandas as pd
 
 
 # CONFIGURAÇÕES E CAMINHOS
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 ARQUIVO_ENTRADA = BASE_DIR / "data" / "raw" / "dataset.csv"
 PASTA_SAIDA = BASE_DIR / "data" / "processed"

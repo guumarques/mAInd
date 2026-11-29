@@ -8,7 +8,8 @@ httpx>=0.27
 # IA que escreve as respostas (servidor/partes/ia.py)
 anthropic>=2.14
 
-# Modelos de intenção e segurança (servidor/partes/, modelos/)
+# Modelos (servidor/partes/, modelos/, ml/)
+pandas>=2.2
 scikit-learn>=1.6
 joblib>=1.4
 
