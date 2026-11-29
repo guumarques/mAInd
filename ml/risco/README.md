@@ -40,7 +40,7 @@ A análise inicial identificou que a base não possuía valores ausentes ou regi
 ## 3. Estrutura do projeto
 
 ```text
-tema/
+risco/
 ├── data/
 │   ├── raw/
 │   │   └── dataset.csv
@@ -280,7 +280,7 @@ Ele recebe os dois escores calculados a partir do questionário e utiliza o mode
 
 ### Execução
 
-A partir da pasta `ml/tema`, execute:
+A partir da pasta `ml/risco`, execute:
 
 ```bash
 python src/previsao/prever.py

@@ -44,7 +44,11 @@ servidor/            API (FastAPI), memória da conversa e junção das partes
   pipeline.py        ordem das etapas, tratamento de falhas, revisão frase a frase
   memoria.py         conversas em SQLite (dados/conversas.db), apagáveis pelo usuário
   textos.py          textos fixos (resposta de crise e de reserva), nunca gerados pela IA
+modelos/tema/        modelo de tema (posts do Reddit + tradução)               · python -m modelos.tema.treinar
+modelos/intencao/    modelo de intenção (frases em português)                  · python -m modelos.intencao.treinar
 modelos/seguranca/   detector de crise: frases de treino, treino e resultados  · python -m modelos.seguranca.treinar
+modelos/ia/          personalidade, instruções e escolha da IA (Gemini)
+ml/risco/            estudo de risco por questionário (Kaggle)                 · ver ml/risco/README.md
 docs/seguranca/      protocolo de crise e cuidados éticos e de privacidade
 frontend/            o site (HTML/CSS/JS puros)                                  · ver frontend/README.md
 experimento/         experimento comparativo das 3 versões                       · ver experimento/README.md

@@ -1,0 +1,441 @@
+{
+  "data": "2026-11-29T19:05:20",
+  "dados": {
+    "origem": "legado/data_to_be_cleansed.csv (posts do Reddit, em inglês)",
+    "limpeza": {
+      "posts no arquivo": 5957,
+      "sem textos vazios ou com menos de 30 caracteres": 5873,
+      "sem textos repetidos com temas diferentes": 5859,
+      "sem duplicados": 4636,
+      "sem posts de moderação": 4635
+    },
+    "temas": {
+      "0": "estresse",
+      "1": "depressao",
+      "2": "bipolaridade",
+      "3": "personalidade",
+      "4": "ansiedade"
+    },
+    "posts_por_tema": {
+      "ansiedade": 977,
+      "bipolaridade": 866,
+      "depressao": 968,
+      "estresse": 867,
+      "personalidade": 957
+    }
+  },
+  "separacao": {
+    "treino_e_escolha": 3708,
+    "conferencia_final": 927,
+    "semente": 42
+  },
+  "f1_macro_validacao_cruzada": {
+    "referencia_tema_mais_comum": {
+      "media": 0.0697,
+      "desvio": 0.0002
+    },
+    "naive_bayes": {
+      "media": 0.7233,
+      "desvio": 0.0169
+    },
+    "regressao_logistica": {
+      "media": 0.7509,
+      "desvio": 0.0185
+    },
+    "svm_linear_calibrado": {
+      "media": 0.7554,
+      "desvio": 0.0191
+    }
+  },
+  "modelo_escolhido": "svm_linear_calibrado",
+  "rotulos": [
+    "ansiedade",
+    "bipolaridade",
+    "depressao",
+    "estresse",
+    "personalidade"
+  ],
+  "conferencia_final": {
+    "f1_macro": 0.758,
+    "acuracia": 0.7562,
+    "por_tema": {
+      "ansiedade": 0.779,
+      "bipolaridade": 0.763,
+      "depressao": 0.709,
+      "estresse": 0.809,
+      "personalidade": 0.73
+    },
+    "matriz_confusao": [
+      [
+        152,
+        6,
+        12,
+        11,
+        14
+      ],
+      [
+        6,
+        124,
+        27,
+        5,
+        11
+      ],
+      [
+        12,
+        15,
+        146,
+        6,
+        15
+      ],
+      [
+        11,
+        2,
+        10,
+        140,
+        10
+      ],
+      [
+        14,
+        5,
+        23,
+        11,
+        139
+      ]
+    ],
+    "por_limiar": [
+      {
+        "limiar": 0.3,
+        "segue_com_o_tema": 0.989,
+        "acerto_quando_segue": 0.76
+      },
+      {
+        "limiar": 0.4,
+        "segue_com_o_tema": 0.942,
+        "acerto_quando_segue": 0.779
+      },
+      {
+        "limiar": 0.5,
+        "segue_com_o_tema": 0.828,
+        "acerto_quando_segue": 0.827
+      },
+      {
+        "limiar": 0.6,
+        "segue_com_o_tema": 0.67,
+        "acerto_quando_segue": 0.879
+      },
+      {
+        "limiar": 0.7,
+        "segue_com_o_tema": 0.51,
+        "acerto_quando_segue": 0.937
+      },
+      {
+        "limiar": 0.8,
+        "segue_com_o_tema": 0.34,
+        "acerto_quando_segue": 0.952
+      }
+    ]
+  },
+  "teste_portugues_sem_traducao": {
+    "f1_macro": 0.2775,
+    "acuracia": 0.3,
+    "por_tema": {
+      "ansiedade": 0.0,
+      "bipolaridade": 0.471,
+      "depressao": 0.182,
+      "estresse": 0.417,
+      "personalidade": 0.318
+    },
+    "matriz_confusao": [
+      [
+        0,
+        0,
+        1,
+        2,
+        9
+      ],
+      [
+        0,
+        4,
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        1,
+        8
+      ],
+      [
+        0,
+        0,
+        3,
+        5,
+        4
+      ],
+      [
+        1,
+        0,
+        2,
+        2,
+        7
+      ]
+    ],
+    "por_limiar": [
+      {
+        "limiar": 0.3,
+        "segue_com_o_tema": 0.567,
+        "acerto_quando_segue": 0.382
+      },
+      {
+        "limiar": 0.4,
+        "segue_com_o_tema": 0.45,
+        "acerto_quando_segue": 0.407
+      },
+      {
+        "limiar": 0.5,
+        "segue_com_o_tema": 0.383,
+        "acerto_quando_segue": 0.435
+      },
+      {
+        "limiar": 0.6,
+        "segue_com_o_tema": 0.25,
+        "acerto_quando_segue": 0.467
+      },
+      {
+        "limiar": 0.7,
+        "segue_com_o_tema": 0.183,
+        "acerto_quando_segue": 0.455
+      },
+      {
+        "limiar": 0.8,
+        "segue_com_o_tema": 0.183,
+        "acerto_quando_segue": 0.455
+      }
+    ]
+  },
+  "teste_portugues_com_traducao": {
+    "f1_macro": 0.8591,
+    "acuracia": 0.8667,
+    "por_tema": {
+      "ansiedade": 0.88,
+      "bipolaridade": 0.923,
+      "depressao": 0.87,
+      "estresse": 0.7,
+      "personalidade": 0.923
+    },
+    "matriz_confusao": [
+      [
+        11,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        10,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        7,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        12
+      ]
+    ],
+    "por_limiar": [
+      {
+        "limiar": 0.3,
+        "segue_com_o_tema": 1.0,
+        "acerto_quando_segue": 0.867
+      },
+      {
+        "limiar": 0.4,
+        "segue_com_o_tema": 0.917,
+        "acerto_quando_segue": 0.909
+      },
+      {
+        "limiar": 0.5,
+        "segue_com_o_tema": 0.783,
+        "acerto_quando_segue": 0.979
+      },
+      {
+        "limiar": 0.6,
+        "segue_com_o_tema": 0.533,
+        "acerto_quando_segue": 1.0
+      },
+      {
+        "limiar": 0.7,
+        "segue_com_o_tema": 0.433,
+        "acerto_quando_segue": 1.0
+      },
+      {
+        "limiar": 0.8,
+        "segue_com_o_tema": 0.25,
+        "acerto_quando_segue": 1.0
+      }
+    ]
+  },
+  "erros_conferencia_final": [
+    {
+      "texto": "Toxic in laws!. My in laws has been so controlling over my two boys. They try and basically tell me what I need to do and what not to do... Sometimes they make me feel like I'm a bad mother! And it from thing like me sen",
+      "esperado": "estresse",
+      "previsto": "depressao",
+      "confianca": 0.47
+    },
+    {
+      "texto": "can't get rid of fear of losing my job. like 500 time a day i think i'm gonna get fired and consumed by it. sigh",
+      "esperado": "ansiedade",
+      "previsto": "estresse",
+      "confianca": 0.36
+    },
+    {
+      "texto": "Anyone else go from loud and extroverted to this??",
+      "esperado": "personalidade",
+      "previsto": "bipolaridade",
+      "confianca": 0.29
+    },
+    {
+      "texto": "Feel the feelings. Going through a really challenging situation atm and it's made me realise I've been avoiding tough feelings for a long time, maybe all my life.\r\n\r\nNow that I see this am trying to just let them flow, a",
+      "esperado": "ansiedade",
+      "previsto": "personalidade",
+      "confianca": 0.61
+    },
+    {
+      "texto": "Worst day ever. Today is off to such a shitty start and it’s only 10am.  My boyfriend and I got in a huge fight and I couldn’t stop crying and the worst part was he didn’t even care and kicked me out of his house   So I’",
+      "esperado": "depressao",
+      "previsto": "bipolaridade",
+      "confianca": 0.31
+    },
+    {
+      "texto": "Do you guys have a stash?. I still have some Sertraline, a lot of Cipralex, a lot of Depakine. Almost an entire box of Abilify, a little over two sheets of Seroquel... And the corpses of all the Klonopin in my town.\r\n\r\nS",
+      "esperado": "personalidade",
+      "previsto": "bipolaridade",
+      "confianca": 0.61
+    },
+    {
+      "texto": "I’m so done bro. I’ve been depressed for two years now and my boyfriend says to just take cold showers…. \r\nHe says that we was also depressed, and he got cured just by thinking “It is what it is,” taking cold showers, an",
+      "esperado": "depressao",
+      "previsto": "bipolaridade",
+      "confianca": 0.53
+    },
+    {
+      "texto": "Don't want to live like this. I'm bullied and treated like I'm subhuman everywhere I go. I don't think it'd be possible for me to improve myself and change how I am. I'm subhuman and that's not going to change anytime so",
+      "esperado": "personalidade",
+      "previsto": "depressao",
+      "confianca": 0.66
+    },
+    {
+      "texto": "Anxiety and fear suddenly gone. Long story short, after a very difficult few months and then the death of a friend, I am not doing well. My therapist is asking that I seek a higher level of care, which I am pursuing (hop",
+      "esperado": "bipolaridade",
+      "previsto": "ansiedade",
+      "confianca": 0.64
+    },
+    {
+      "texto": "Starting to feel hypomanic. I haven’t felt this way in a very long time and the mere fact that I am even writing here is a strange, it is painful to know what’s happening and what’s coming. Im contemplating if I should t",
+      "esperado": "bipolaridade",
+      "previsto": "depressao",
+      "confianca": 0.53
+    },
+    {
+      "texto": "Advice on coping with depressing thoughts?. Hello all, I'm just having a rough day today and wanted to ask for any advice you may have. How do you guys cope with the depressive thoughts, self-hatred, insecurity, and body",
+      "esperado": "depressao",
+      "previsto": "ansiedade",
+      "confianca": 0.46
+    },
+    {
+      "texto": "Do I have a personality?. I don’t feel like I have a personality, I feel boring. I know I’m probably not and I’m overthinking it but everything about me feels fake for some reason. I think I grew up my entire life fighti",
+      "esperado": "ansiedade",
+      "previsto": "personalidade",
+      "confianca": 0.62
+    },
+    {
+      "texto": "i cant keep up with anything and it’s taking both a physical and mental toll on me.. everything just a jumbled mess right now and i can’t handle it. my cousin passing, school, being bullied for both my autism and abiliti",
+      "esperado": "estresse",
+      "previsto": "depressao",
+      "confianca": 0.72
+    },
+    {
+      "texto": "Will stoicism help us?. I wonder if that's the way we should be",
+      "esperado": "personalidade",
+      "previsto": "estresse",
+      "confianca": 0.47
+    },
+    {
+      "texto": "I hate how people are always so jealous and evil about your dreams. They bring me down. I want to be successful in my life . I want to teach, live abroad and anytime I'm asking for advice or talk about it people destroy ",
+      "esperado": "depressao",
+      "previsto": "personalidade",
+      "confianca": 0.47
+    }
+  ],
+  "erros_teste_portugues": [
+    {
+      "texto": "semana de provas e eu com três trabalhos pra entregar ao mesmo tempo",
+      "esperado": "estresse",
+      "previsto": "ansiedade",
+      "confianca": 0.48
+    },
+    {
+      "texto": "não consigo relaxar nem no fim de semana pensando nas tarefas acumuladas",
+      "esperado": "estresse",
+      "previsto": "ansiedade",
+      "confianca": 0.45
+    },
+    {
+      "texto": "tenho estágio de manhã, faculdade à noite e ainda cuido da casa, tô no limite",
+      "esperado": "estresse",
+      "previsto": "bipolaridade",
+      "confianca": 0.4
+    },
+    {
+      "texto": "qualquer coisinha me irrita porque tô com a cabeça cheia de compromisso",
+      "esperado": "estresse",
+      "previsto": "personalidade",
+      "confianca": 0.39
+    },
+    {
+      "texto": "desde que mudei de emprego vivo cansado e tenso, parece que nunca termino nada",
+      "esperado": "estresse",
+      "previsto": "depressao",
+      "confianca": 0.36
+    },
+    {
+      "texto": "não sinto vontade de fazer nada há semanas",
+      "esperado": "depressao",
+      "previsto": "bipolaridade",
+      "confianca": 0.45
+    },
+    {
+      "texto": "sinto que sou um peso pra todo mundo",
+      "esperado": "depressao",
+      "previsto": "personalidade",
+      "confianca": 0.5
+    },
+    {
+      "texto": "não consigo dormir porque fico pensando em mil coisas que podem dar errado",
+      "esperado": "ansiedade",
+      "previsto": "estresse",
+      "confianca": 0.32
+    }
+  ],
+  "modelo_salvo": "treinado com todos os posts limpos, depois da avaliação"
+}
