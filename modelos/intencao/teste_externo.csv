@@ -1,0 +1,62 @@
+frase,intencao
+"opa, bom dia",cumprimentar
+oiee tudo certinho?,cumprimentar
+boa tarde mAInd,cumprimentar
+olá! alguém pode falar comigo?,cumprimentar
+e aí como cê tá,cumprimentar
+oi tudo em paz?,cumprimentar
+saudações,cumprimentar
+oi tem alguém online?,cumprimentar
+bom diaaa,cumprimentar
+"oi, quem tá falando?",cumprimentar
+minha ansiedade tá me consumindo essa semana,desabafar
+oi não tô aguentando mais,desabafar
+acho que tô entrando em depressão de novo,desabafar
+meu namorado me traiu e eu tô destruída,desabafar
+passo o dia inteiro deitado olhando pro teto,desabafar
+"boa noite, hoje o dia foi difícil",desabafar
+sinto um nó na garganta toda hora,desabafar
+não vejo sentido em estudar mais,desabafar
+fico explodindo com as pessoas por qualquer coisa,desabafar
+"valeu, mas ainda tô angustiado",desabafar
+tô com tanta coisa pra fazer que travei,desabafar
+o que é síndrome do pânico?,pedir_informacao
+depressão é doença mesmo?,pedir_informacao
+quais os sintomas de bipolaridade?,pedir_informacao
+quem pode me atender de graça?,pedir_informacao
+é normal ficar sem fome quando tô triste?,pedir_informacao
+como funciona o atendimento no CAPS?,pedir_informacao
+ansiedade pode dar dor no peito?,pedir_informacao
+qual a diferença entre estresse e burnout?,pedir_informacao
+terapia é cara?,pedir_informacao
+me explica o que é borderline,pedir_informacao
+tem alguma técnica de respiração que funcione?,pedir_exercicio
+me ajuda a me acalmar que tô nervoso,pedir_exercicio
+o que eu faço agora pra relaxar?,pedir_exercicio
+quero uma dica pra dormir hoje,pedir_exercicio
+me passa um exercício simples,pedir_exercicio
+como eu organizo meu dia pra não surtar?,pedir_exercicio
+faz uma meditação comigo,pedir_exercicio
+alguma técnica pra parar de ruminar?,pedir_exercicio
+como posso aliviar a ansiedade antes da entrevista?,pedir_exercicio
+me ensina a respirar com calma,pedir_exercicio
+valeuzão,agradecer
+"obrigada, de verdade",agradecer
+me ajudou bastante viu,agradecer
+gratidão por tudo,agradecer
+brigadu,agradecer
+obrigado já tô melhor,agradecer
+foi ótimo conversar com você obrigado,agradecer
+valeu pela força,agradecer
+muito obrigada pelas dicas,agradecer
+obrigado até amanhã,agradecer
+quem foi Pelé?,fora_do_tema
+me ensina a fazer café coado,fora_do_tema
+qual a melhor pizza da cidade?,fora_do_tema
+quanto é 15 vezes 3?,fora_do_tema
+faz meu dever de química,fora_do_tema
+qual o tamanho do oceano pacífico?,fora_do_tema
+me recomenda um livro de fantasia,fora_do_tema
+quem vai ganhar a copa?,fora_do_tema
+como aumento a velocidade da internet?,fora_do_tema
+xablau,fora_do_tema
