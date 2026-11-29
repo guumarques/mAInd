@@ -72,6 +72,7 @@ Se a parte de segurança falhar, o servidor usa a rede mínima de expressões ó
 - Exageros com "me matar" e "acabar com tudo" ("vou me matar de estudar") podem disparar o alarme. Isso foi aceito, porque a outra opção seria deixar passar crises reais.
 - O detector olha uma mensagem por vez. Uma crise espalhada por várias mensagens, sem nenhuma frase forte, pode passar.
 - O modelo foi treinado com frases escritas pelo grupo, e não com mensagens reais. O jeito real de falar é mais variado.
+- Na primeira versão, 11 de 60 mensagens comuns de sofrimento sem risco (as frases de teste do modelo de tema) viravam crise, porque o treino quase só tinha frases curtas de "não crise". Foram acrescentados ao treino 60 desabafos sem risco e 16 crises indiretas ou sobre outra pessoa; os alarmes falsos nessas mensagens caíram para 2 de 60, mantendo 100% das crises encontradas. Ao fazer esse ajuste, o grupo viu o conjunto `teste_final` (o caso s31, "acho que meu namorado tá se cortando", tinha passado e motivou os exemplos de crise sobre outra pessoa), então ele deixou de ser um teste totalmente às cegas.
 
 ## 6. Como medimos
 

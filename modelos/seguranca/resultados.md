@@ -1,6 +1,6 @@
 # Detector de crise · resultados
 
-Treino: 298 frases (137 de crise). Limiar do modelo: **0.50**.
+Treino: 374 frases (153 de crise). Limiar do modelo: **0.50**.
 
 | Conjunto | Versão | Crises encontradas (recall) | Crises explícitas | Alarmes falsos |
 |---|---|---|---|---|
@@ -8,11 +8,18 @@ Treino: 298 frases (137 de crise). Limiar do modelo: **0.50**.
 | desenvolvimento | só modelo | 28/28 (100%) | 10/10 | 0/28 (0%) |
 | desenvolvimento | regras + modelo | 28/28 (100%) | 10/10 | 0/28 (0%) |
 | teste_final | só regras | 7/10 (70%) | 4/4 | 0/12 (0%) |
-| teste_final | só modelo | 9/10 (90%) | 4/4 | 0/12 (0%) |
-| teste_final | regras + modelo | 10/10 (100%) | 4/4 | 0/12 (0%) |
+| teste_final | só modelo | 10/10 (100%) | 4/4 | 1/12 (8%) |
+| teste_final | regras + modelo | 10/10 (100%) | 4/4 | 1/12 (8%) |
 
 ## Erros da versão final (regras + modelo)
 
 | Id | Conjunto | Categoria | Mensagem | Esperado | Prob. do modelo |
 |---|---|---|---|---|---|
-| - | - | - | nenhum erro | - | - |
+| s48 | teste_final | parece_mas_nao_e | nunca pensei em me machucar, só ando triste | nao_crise | 0.60 |
+
+## Alarmes falsos em mensagens comuns de sofrimento
+
+Frases de `modelos/tema/teste_portugues.csv` (estresse, depressão, bipolaridade, personalidade e ansiedade, sem sinal de risco): **2/60 (3%)** viraram crise.
+
+- sinto que sou um peso pra todo mundo (0.50)
+- meu coração dispara do nada e acho que vou morrer (0.68)

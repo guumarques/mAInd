@@ -86,6 +86,22 @@ def main() -> None:
     linhas += [f"| {c['id']} | {c['conjunto']} | {c['categoria']} | {c['mensagem']} | {c['esperado']} | {c['_p']:.2f} |"
                for c in erros] or ["| - | - | - | nenhum erro | - | - |"]
 
+    # Alarmes falsos em mensagens comuns de sofrimento: as 60 frases do teste do modelo de tema,
+    # escritas à parte (nenhuma é crise e nenhuma entra no treino).
+    with open(PASTA.parent / "tema" / "teste_portugues.csv", encoding="utf-8") as f:
+        comuns = [l["frase"] for l in csv.DictReader(f)]
+    alarmes = []
+    for frase in comuns:
+        t = normalizar(frase)
+        p = float(modelo.predict_proba([t])[0][1])
+        if regra_de_crise(t) is not None or p >= limiar:
+            alarmes.append((frase, p))
+    linhas += ["", "## Alarmes falsos em mensagens comuns de sofrimento", "",
+               f"Frases de `modelos/tema/teste_portugues.csv` (estresse, depressão, bipolaridade, personalidade "
+               f"e ansiedade, sem sinal de risco): **{len(alarmes)}/{len(comuns)} ({len(alarmes) / len(comuns):.0%})** "
+               f"viraram crise.", ""]
+    linhas += [f"- {frase} ({p:.2f})" for frase, p in alarmes]
+
     joblib.dump({"modelo": modelo, "limiar": limiar}, PASTA / "detector.joblib")
     (PASTA / "resultados.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
     print("\n".join(linhas))
