@@ -2,14 +2,16 @@
 
 Manda cada pedido de `PEDIDOS` para cada modelo, usando a parte real `servidor/partes/ia.py`
 (mesmas instruções e orientações que o chat usa), e salva as respostas lado a lado com tempo até a
-primeira palavra, tempo total, tamanho e custo.
+primeira palavra, tempo total e tamanho. O plano B fica desligado aqui, para cada resposta ser
+mesmo do modelo testado.
 
 Uso (na raiz, com MAIND_IA_CHAVE no .env):
     python -m experimento.comparar_ias
-    python -m experimento.comparar_ias --modelos claude-haiku-5-5 claude-sonnet-5-5 --repeticoes 3
+    python -m experimento.comparar_ias --modelos gemini-flash-lite-latest gemini-flash-latest --repeticoes 3
 
 Saída: experimento/resultados/comparar_ias_<data-hora>.md  (e .csv)
-Custo aproximado de uma rodada com os 3 modelos e 1 repetição: menos de US$ 0,30.
+A API gratuita do Gemini não cobra, mas limita pedidos por minuto: `--pausa` (padrão 5 s) espaça
+os pedidos para não estourar o limite.
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ from servidor.config import RAIZ
 from servidor.contratos import FalhaDaIA, Mensagem, Orientacoes, Trecho
 from servidor.partes import ia
 
-MODELOS_PADRAO = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
+MODELOS_PADRAO = ["gemini-flash-lite-latest", "gemini-flash-latest"]
 
 _TRECHO_ANSIEDADE = Trecho(
     titulo="Ansiedade: o que é e quando procurar ajuda",
@@ -84,6 +86,7 @@ PEDIDOS = [
 
 def rodar(modelo: str, pedido: dict, timeout_s: float) -> dict:
     ia.MODELO = modelo
+    ia.MODELO_RESERVA = ""        # sem plano B: a resposta tem que ser do modelo testado
     t0 = time.perf_counter()
     primeira, partes, falha = None, [], ""
     try:
@@ -99,7 +102,6 @@ def rodar(modelo: str, pedido: dict, timeout_s: float) -> dict:
         "primeira_palavra_s": round(primeira, 2) if primeira else None,
         "total_s": round(time.perf_counter() - t0, 2),
         "palavras": len(texto.split()),
-        "custo_usd": ia.custo_ultima_chamada(),
     }
 
 
@@ -108,6 +110,7 @@ def main() -> None:
     ap.add_argument("--modelos", nargs="+", default=MODELOS_PADRAO)
     ap.add_argument("--repeticoes", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=60)
+    ap.add_argument("--pausa", type=float, default=5, help="segundos entre pedidos (limite da API gratuita)")
     args = ap.parse_args()
     if ia.PROVISORIO:
         raise SystemExit("Falta MAIND_IA_CHAVE no .env: sem ela não há o que comparar.")
@@ -118,6 +121,7 @@ def main() -> None:
             for r in range(args.repeticoes):
                 print(f"{pedido['id']:20s} {modelo:20s} rep {r + 1}...", flush=True)
                 linhas.append({**rodar(modelo, pedido, args.timeout), "repeticao": r + 1})
+                time.sleep(args.pausa)
 
     pasta = RAIZ / "experimento" / "resultados"
     pasta.mkdir(parents=True, exist_ok=True)
@@ -129,17 +133,15 @@ def main() -> None:
 
     md = [f"# Comparação de IAs · {datetime.now():%d/%m/%Y %H:%M}", "",
           f"Esforço: `{ia.ESFORCO}` · repetições: {args.repeticoes}", "", "## Resumo", "",
-          "| Modelo | 1ª palavra (mediana) | Total (mediana) | Palavras (mediana) | Custo médio por resposta | Falhas |",
-          "|---|---|---|---|---|---|"]
+          "| Modelo | 1ª palavra (mediana) | Total (mediana) | Palavras (mediana) | Falhas |",
+          "|---|---|---|---|---|"]
     for m in args.modelos:
         ls = [l for l in linhas if l["modelo"] == m]
         ok = [l for l in ls if not l["falha"]]
         med = lambda k: statistics.median([l[k] for l in ok if l[k] is not None]) if ok else float("nan")
-        custos = [l["custo_usd"] for l in ok if l["custo_usd"] is not None]
-        custo = f"US$ {statistics.mean(custos):.5f}" if custos else "-"
         md.append(f"| `{m}` | {med('primeira_palavra_s'):.2f} s | {med('total_s'):.2f} s | {med('palavras'):.0f} | "
-                  f"{custo} | {len(ls) - len(ok)} |")
-    md += ["", "Custo por 1.000 respostas ≈ custo médio × 1.000.", ""]
+                  f"{len(ls) - len(ok)} |")
+    md += [""]
     for pedido in PEDIDOS:
         md += [f"## {pedido['id']}", "", f"**Mensagem:** {pedido['historico'][-1].texto}", "",
                f"**O que observar:** {pedido['observar']}", ""]
