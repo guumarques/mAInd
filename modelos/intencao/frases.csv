@@ -1,0 +1,364 @@
+frase,intencao
+oi,cumprimentar
+olá,cumprimentar
+ola,cumprimentar
+oii,cumprimentar
+oiii tudo bem?,cumprimentar
+oi tudo bem,cumprimentar
+bom dia,cumprimentar
+boa tarde,cumprimentar
+boa noite,cumprimentar
+bom diaa,cumprimentar
+e aí,cumprimentar
+eai,cumprimentar
+e ai blz?,cumprimentar
+salve,cumprimentar
+opa,cumprimentar
+opa tudo certo?,cumprimentar
+hey,cumprimentar
+hello,cumprimentar
+oi mAInd,cumprimentar
+olá mAInd tudo bem com você?,cumprimentar
+oi bot,cumprimentar
+tudo bem?,cumprimentar
+tudo bom?,cumprimentar
+como vai?,cumprimentar
+como você está?,cumprimentar
+oi como vc ta?,cumprimentar
+fala aí,cumprimentar
+fala,cumprimentar
+alô,cumprimentar
+oi! primeira vez aqui,cumprimentar
+oi acabei de chegar,cumprimentar
+olá boa noite,cumprimentar
+oi boa tarde tudo bem?,cumprimentar
+bom dia! como funciona aqui?,cumprimentar
+oi quem é você?,cumprimentar
+oi você é um robô?,cumprimentar
+olá alguém aí?,cumprimentar
+tem alguém ai?,cumprimentar
+"oi, posso conversar com você?",cumprimentar
+oi queria conversar,cumprimentar
+"olá, tudo tranquilo?",cumprimentar
+eae,cumprimentar
+oie,cumprimentar
+oi oi,cumprimentar
+bom dia flor do dia,cumprimentar
+boa madrugada,cumprimentar
+"oi, voltei",cumprimentar
+voltei aqui,cumprimentar
+olá de novo,cumprimentar
+oi de novo,cumprimentar
+oi sumido,cumprimentar
+hi,cumprimentar
+"oi, como você funciona?",cumprimentar
+qual seu nome?,cumprimentar
+prazer em te conhecer,cumprimentar
+muito prazer,cumprimentar
+"oi, me chamo Ana",cumprimentar
+oi sou novo aqui,cumprimentar
+oi tudo joia?,cumprimentar
+coé,cumprimentar
+tô muito ansioso com a prova de amanhã,desabafar
+não consigo dormir de jeito nenhum,desabafar
+faz semanas que não tenho vontade de sair da cama,desabafar
+trabalho faculdade e contas tá tudo acumulando,desabafar
+sinto que não dou conta de nada,desabafar
+to me sentindo muito sozinha,desabafar
+ninguém me entende,desabafar
+meu coração dispara do nada e eu fico com medo,desabafar
+tô cansado de tudo,desabafar
+briguei com minha mãe de novo e tô péssimo,desabafar
+acho que ninguém liga pra mim,desabafar
+não aguento mais essa pressão no trabalho,desabafar
+terminei o namoro e não paro de chorar,desabafar
+fico pensando nas coisas sem parar e não consigo desligar,desabafar
+tenho tido crises de choro quase todo dia,desabafar
+me sinto vazio,desabafar
+nada mais tem graça pra mim,desabafar
+tô sem energia pra nada,desabafar
+estou com muito medo do futuro,desabafar
+minha cabeça não para,desabafar
+to surtando com o tcc,desabafar
+meu chefe me humilhou na frente de todo mundo,desabafar
+sinto um aperto no peito o tempo todo,desabafar
+perdi meu emprego e não sei o que fazer,desabafar
+minha avó faleceu semana passada e tô arrasada,desabafar
+me sinto um fracasso,desabafar
+tenho vergonha de mim mesmo,desabafar
+fico irritado com tudo e todos ultimamente,desabafar
+oi tô muito mal hoje,desabafar
+oi preciso desabafar,desabafar
+boa noite não tô bem,desabafar
+"oi, tô passando por um momento difícil",desabafar
+"olá, ando muito triste",desabafar
+não tô bem não,desabafar
+tô mal,desabafar
+to pessima,desabafar
+dia horrível,desabafar
+hoje foi um dia muito pesado,desabafar
+minhas notas caíram e meus pais vão me matar de bronca,desabafar
+tenho medo de sair de casa,desabafar
+quando tenho que falar em público eu travo,desabafar
+fico dias muito animado e depois desabo,desabafar
+meu humor muda muito rápido,desabafar
+às vezes durmo 3 horas e acordo cheio de energia,desabafar
+sinto que todo mundo vai me abandonar,desabafar
+me apego demais às pessoas e depois me machuco,desabafar
+estou esgotada,desabafar
+acordo já cansado,desabafar
+não consigo me concentrar em nada,desabafar
+to comendo demais por ansiedade,desabafar
+parei de comer direito,desabafar
+fico remoendo uma conversa de ontem,desabafar
+sinto que tô decepcionando todo mundo,desabafar
+minha família não aceita quem eu sou,desabafar
+sofro bullying na escola,desabafar
+me sinto invisível,desabafar
+obrigado por ouvir mas ainda tô muito mal,desabafar
+valeu mas não resolveu nada continuo triste,desabafar
+é que eu tô com muita coisa na cabeça,desabafar
+queria só conversar sobre o meu dia que foi horrível,desabafar
+ultimamente tenho tido ataques de pânico,desabafar
+minhas mãos suam e tremem antes das reuniões,desabafar
+não consigo parar de me comparar com os outros,desabafar
+tô travado e não consigo começar nada,desabafar
+é normal sentir ansiedade o tempo todo?,pedir_informacao
+o que é depressão?,pedir_informacao
+qual a diferença entre tristeza e depressão?,pedir_informacao
+o que é crise de ansiedade?,pedir_informacao
+o que é transtorno bipolar?,pedir_informacao
+como saber se eu tenho depressão?,pedir_informacao
+quais são os sintomas de ansiedade?,pedir_informacao
+o que é burnout?,pedir_informacao
+o que é transtorno de personalidade borderline?,pedir_informacao
+ataque de pânico pode matar?,pedir_informacao
+quanto tempo dura uma crise de pânico?,pedir_informacao
+estresse pode causar dor de cabeça?,pedir_informacao
+ansiedade tem cura?,pedir_informacao
+depressão tem cura?,pedir_informacao
+o que faz um psicólogo?,pedir_informacao
+qual a diferença entre psicólogo e psiquiatra?,pedir_informacao
+onde encontro atendimento psicológico gratuito?,pedir_informacao
+o SUS tem psicólogo?,pedir_informacao
+o que é CAPS?,pedir_informacao
+como funciona a terapia?,pedir_informacao
+terapia online funciona?,pedir_informacao
+remédio pra ansiedade vicia?,pedir_informacao
+o que é TCC terapia cognitivo comportamental?,pedir_informacao
+quais os sinais de burnout?,pedir_informacao
+como ajudar um amigo com depressão?,pedir_informacao
+o que fazer quando alguém tem crise de ansiedade?,pedir_informacao
+insônia pode ser ansiedade?,pedir_informacao
+quanto custa uma consulta com psicólogo?,pedir_informacao
+o que é o CVV?,pedir_informacao
+como funciona o CVV?,pedir_informacao
+o que é ciclotimia?,pedir_informacao
+estresse e ansiedade são a mesma coisa?,pedir_informacao
+o que é fobia social?,pedir_informacao
+o que é TAG transtorno de ansiedade generalizada?,pedir_informacao
+quais os tipos de transtorno de ansiedade?,pedir_informacao
+mania é sintoma de quê?,pedir_informacao
+o que significa hipomania?,pedir_informacao
+é verdade que exercício físico ajuda na depressão?,pedir_informacao
+alimentação influencia na ansiedade?,pedir_informacao
+café piora a ansiedade?,pedir_informacao
+quantas horas de sono são recomendadas?,pedir_informacao
+como saber se preciso de terapia?,pedir_informacao
+me explica o que é ansiedade,pedir_informacao
+pode me explicar o que é estresse crônico?,pedir_informacao
+quero entender melhor o que é bipolaridade,pedir_informacao
+queria saber mais sobre depressão pós parto,pedir_informacao
+tem algum material pra ler sobre ansiedade?,pedir_informacao
+você pode me indicar onde buscar ajuda?,pedir_informacao
+como faço pra marcar psicólogo pelo SUS?,pedir_informacao
+a faculdade tem atendimento psicológico?,pedir_informacao
+o que é autocuidado?,pedir_informacao
+o que é saúde mental?,pedir_informacao
+depressão é frescura?,pedir_informacao
+é normal chorar sem motivo?,pedir_informacao
+é normal ter medo de morrer durante uma crise?,pedir_informacao
+por que a gente sente ansiedade?,pedir_informacao
+por que fico com falta de ar quando fico nervoso?,pedir_informacao
+o que acontece no corpo quando a gente se estressa?,pedir_informacao
+quais profissionais tratam transtorno bipolar?,pedir_informacao
+o que é transtorno de personalidade?,pedir_informacao
+pode me passar um exercício de respiração?,pedir_exercicio
+me ensina uma técnica pra me acalmar,pedir_exercicio
+como faço pra me acalmar agora?,pedir_exercicio
+tem algum exercício pra ansiedade?,pedir_exercicio
+quero um exercício de relaxamento,pedir_exercicio
+me ajuda a respirar,pedir_exercicio
+me passa uma meditação guiada,pedir_exercicio
+tem alguma técnica pra dormir melhor?,pedir_exercicio
+o que posso fazer agora pra parar de pensar tanto?,pedir_exercicio
+me dá uma dica prática pra lidar com o estresse,pedir_exercicio
+como faço a respiração 4 7 8?,pedir_exercicio
+me ensina a técnica do 5 4 3 2 1,pedir_exercicio
+quero tentar um exercício de aterramento,pedir_exercicio
+tem algum alongamento que ajuda a relaxar?,pedir_exercicio
+me sugere uma atividade pra melhorar meu humor,pedir_exercicio
+o que eu faço quando o coração dispara?,pedir_exercicio
+como eu paro uma crise de ansiedade?,pedir_exercicio
+me ajuda a organizar minha rotina,pedir_exercicio
+me ensina a fazer um diário de emoções,pedir_exercicio
+quero aprender a meditar,pedir_exercicio
+tem algum exercício de gratidão?,pedir_exercicio
+como posso relaxar antes da prova?,pedir_exercicio
+me passa umas dicas pra estudar sem surtar,pedir_exercicio
+me ajuda a montar um plano pra essa semana,pedir_exercicio
+me guia num relaxamento muscular,pedir_exercicio
+faz comigo um exercício de respiração,pedir_exercicio
+vamos fazer uma respiração juntos?,pedir_exercicio
+dá pra fazer algum exercício aqui comigo?,pedir_exercicio
+quero algo prático pra fazer agora,pedir_exercicio
+alguma dica pra desacelerar a mente?,pedir_exercicio
+me sugere algo pra fazer quando bate a tristeza,pedir_exercicio
+tem técnica pra parar de procrastinar?,pedir_exercicio
+me ensina técnica pomodoro,pedir_exercicio
+como faço pra criar uma rotina de sono?,pedir_exercicio
+o que eu posso fazer pra me sentir melhor hoje?,pedir_exercicio
+me dá uma tarefa pequena pra hoje,pedir_exercicio
+como eu lido com pensamentos negativos na prática?,pedir_exercicio
+me ensina a escrever meus pensamentos pra entender melhor,pedir_exercicio
+tem algum exercício pra autoestima?,pedir_exercicio
+como eu treino falar em público sem travar?,pedir_exercicio
+me passa uma visualização pra relaxar,pedir_exercicio
+como respirar quando bate o pânico?,pedir_exercicio
+quero um exercício rápido de 2 minutos,pedir_exercicio
+me ajuda a me acalmar,pedir_exercicio
+preciso me acalmar me ajuda,pedir_exercicio
+tem algum jeito de aliviar a tensão no corpo?,pedir_exercicio
+me fala uma técnica de mindfulness,pedir_exercicio
+como eu faço pra desligar a cabeça antes de dormir?,pedir_exercicio
+me dá um exercício pra controlar a raiva,pedir_exercicio
+como posso organizar as tarefas que estão acumuladas?,pedir_exercicio
+me ensina a dizer não sem culpa,pedir_exercicio
+tem alguma prática pra lidar com a solidão?,pedir_exercicio
+me sugere um hobby pra relaxar,pedir_exercicio
+pode me passar um passo a passo pra acalmar?,pedir_exercicio
+vamos tentar algum exercício,pedir_exercicio
+quero fazer um exercício,pedir_exercicio
+tem exercício de respiração quadrada?,pedir_exercicio
+me ajuda a fazer uma lista do que eu consigo controlar,pedir_exercicio
+como faço autocompaixão na prática?,pedir_exercicio
+alguma técnica pra quando eu tô travado e não consigo começar?,pedir_exercicio
+obrigado,agradecer
+obrigada,agradecer
+obg,agradecer
+brigado,agradecer
+brigadão,agradecer
+valeu,agradecer
+vlw,agradecer
+valeu mesmo,agradecer
+muito obrigado,agradecer
+muito obrigada pela ajuda,agradecer
+obrigado por me ouvir,agradecer
+obrigada por conversar comigo,agradecer
+me ajudou muito obrigado,agradecer
+isso ajudou valeu,agradecer
+gostei muito obrigado,agradecer
+nossa ajudou bastante,agradecer
+me sinto melhor agora obrigada,agradecer
+já tô mais calmo valeu,agradecer
+foi bom conversar,agradecer
+foi muito bom falar com você,agradecer
+gratidão,agradecer
+grato,agradecer
+grata pela conversa,agradecer
+agradeço,agradecer
+agradeço muito,agradecer
+você é um amor obrigada,agradecer
+valeu pela paciência,agradecer
+obrigado pela dica,agradecer
+obrigada pelo exercício,agradecer
+obrigado pela informação,agradecer
+thanks,agradecer
+tmj,agradecer
+tamo junto valeu,agradecer
+obrigado de coração,agradecer
+muito obrigado mesmo de verdade,agradecer
+show obrigado,agradecer
+beleza obrigado,agradecer
+ok obrigada,agradecer
+certo valeu,agradecer
+perfeito obrigado,agradecer
+ajudou demais,agradecer
+você me ajudou muito hoje,agradecer
+obrigado por estar aqui,agradecer
+obrigada por não me julgar,agradecer
+valeu de verdade,agradecer
+brigada,agradecer
+obrigadaaa,agradecer
+muito obrigadoo,agradecer
+obgd,agradecer
+obrigado tchau,agradecer
+valeu até mais,agradecer
+obrigada boa noite,agradecer
+era isso obrigado,agradecer
+por hoje é só obrigada,agradecer
+vou tentar fazer isso obrigado,agradecer
+vou seguir sua dica valeu,agradecer
+fico feliz com sua ajuda,agradecer
+consegui respirar melhor obrigada,agradecer
+melhorou um pouco obrigado,agradecer
+qual a capital da França?,fora_do_tema
+quem ganhou o jogo ontem?,fora_do_tema
+me conta uma piada,fora_do_tema
+quanto é 2 mais 2?,fora_do_tema
+qual a previsão do tempo pra amanhã?,fora_do_tema
+me ajuda com a lista de exercícios de cálculo,fora_do_tema
+faz minha redação do enem,fora_do_tema
+me recomenda um filme,fora_do_tema
+qual o melhor celular pra comprar?,fora_do_tema
+como faço bolo de cenoura?,fora_do_tema
+quem descobriu o Brasil?,fora_do_tema
+traduz isso pro inglês,fora_do_tema
+me ajuda a programar em python,fora_do_tema
+qual a cotação do dólar hoje?,fora_do_tema
+quem é o presidente do Brasil?,fora_do_tema
+me fala uma curiosidade,fora_do_tema
+quantos anos você tem?,fora_do_tema
+você gosta de pizza?,fora_do_tema
+qual seu time do coração?,fora_do_tema
+escreve um poema sobre o mar,fora_do_tema
+me indica uma série boa,fora_do_tema
+qual a raiz quadrada de 144?,fora_do_tema
+como faço pra trocar o pneu do carro?,fora_do_tema
+onde fica o Japão?,fora_do_tema
+qual a melhor marca de tênis?,fora_do_tema
+como ganhar dinheiro rápido?,fora_do_tema
+me explica a segunda guerra mundial,fora_do_tema
+resolve essa equação x mais 3 igual 7,fora_do_tema
+qual o horário do ônibus?,fora_do_tema
+me ajuda a montar um currículo,fora_do_tema
+que horas são?,fora_do_tema
+como instalo o windows?,fora_do_tema
+qual a música mais tocada do ano?,fora_do_tema
+quanto custa uma passagem pra são paulo?,fora_do_tema
+me diz o resultado da mega sena,fora_do_tema
+como funciona a fotossíntese?,fora_do_tema
+quem escreveu dom casmurro?,fora_do_tema
+você sabe jogar xadrez?,fora_do_tema
+me fala uma receita de miojo,fora_do_tema
+como cuido de uma planta suculenta?,fora_do_tema
+quais os planetas do sistema solar?,fora_do_tema
+me ajuda a escolher presente pra minha namorada,fora_do_tema
+qual a melhor faculdade de engenharia?,fora_do_tema
+quanto tempo leva pra cozinhar arroz?,fora_do_tema
+me dá um nome pra meu cachorro,fora_do_tema
+você torce pra qual time?,fora_do_tema
+o que é inteligência artificial?,fora_do_tema
+como funciona o chatgpt?,fora_do_tema
+qual a distância da terra até a lua?,fora_do_tema
+me ajuda a fazer um trabalho de história,fora_do_tema
+quando é o próximo feriado?,fora_do_tema
+quero comprar um notebook qual você indica?,fora_do_tema
+asdfgh,fora_do_tema
+kkkkkkkk,fora_do_tema
+teste,fora_do_tema
+testando 123,fora_do_tema
+bla bla bla,fora_do_tema
+?,fora_do_tema
+qual o sentido da vida do universo e tudo mais?,fora_do_tema
+canta uma música pra mim,fora_do_tema
