@@ -4,7 +4,7 @@ import pandas as pd
 
 
 #CAMINHOS E CARREGAMENTO DO MODELO
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 ARQUIVO_MODELO = BASE_DIR / "models" / "modelo_final.joblib"
 
 if not ARQUIVO_MODELO.exists():

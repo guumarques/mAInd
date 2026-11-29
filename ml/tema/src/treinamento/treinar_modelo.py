@@ -23,7 +23,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 #CONFIGURAÇÕES E CAMINHOS
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 ARQUIVO_DADOS = BASE_DIR / "data" / "processed" / "dataset_modelo.csv"
 

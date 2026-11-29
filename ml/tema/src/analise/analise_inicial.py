@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 
 # CONFIGURAÇÕES
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 ARQUIVO_CSV = BASE_DIR / "data" / "raw" / "dataset.csv"
 

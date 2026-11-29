@@ -19,7 +19,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 #CONFIGURAÇÕES
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 ARQUIVO_CSV = BASE_DIR / "data" / "raw" / "dataset.csv"
 
 COLUNA_ALVO = "mental_health_risk"

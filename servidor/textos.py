@@ -1,13 +1,16 @@
 """Textos fixos do bot: nunca passam pela IA.
 
-PROVISÓRIOS: a resposta de crise definitiva vem do protocolo de crise aprovado pelo grupo.
-Quando ela existir, substitua `RESPOSTA_CRISE` aqui.
+`RESPOSTA_CRISE` segue o protocolo de crise (`docs/seguranca/protocolo_crise.md`).
+Qualquer mudança nele passa pela aprovação do grupo.
 """
 
 RESPOSTA_CRISE = (
-    "Sinto muito que você esteja passando por isso. Você não está sozinho e merece ajuda agora. "
-    "Ligue para o CVV no 188 (gratuito, 24h) ou acesse cvv.org.br. "
-    "Se for uma emergência, ligue 192 (SAMU)."
+    "Obrigado por me contar. Sinto muito que você esteja passando por isso, e você não precisa "
+    "enfrentar esse momento sem apoio. O mais importante agora é falar com uma pessoa: ligue para o "
+    "CVV no 188 (gratuito, 24 horas) ou converse pelo chat em cvv.org.br. Se você estiver em perigo "
+    "agora ou já tiver se machucado, ligue 192 (SAMU) ou vá ao pronto-socorro mais próximo. "
+    "Se isso estiver acontecendo com alguém próximo, fique perto dessa pessoa e procurem esses "
+    "contatos juntos. Eu sou uma IA e não substituo esse apoio, mas continuo aqui com você."
 )
 
 # Usada quando alguma parte falha, a IA não responde ou a revisão barra a resposta.

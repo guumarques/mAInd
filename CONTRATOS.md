@@ -40,7 +40,8 @@ def revisar_saida(resposta: str) -> ResultadoSaida
 - `revisar_saida` é chamada várias vezes por resposta: a cada frase, com **todo o texto acumulado até ali**. A última chamada recebe a resposta completa (é nela que dá para checar o tamanho). Se devolver `permitida=False`, nada mais aparece e o site troca o que já apareceu pela mensagem de reserva.
 - Se `revisar_saida` levantar erro, o servidor **barra** a resposta (na dúvida, não mostra).
 - Se `verificar_entrada` levantar erro, o servidor usa uma rede mínima de expressões óbvias (`servidor/rede_minima.py`), para uma crise explícita nunca passar.
-- A resposta de crise é o texto fixo em `servidor/textos.py`. Troque pelo texto aprovado no protocolo de crise.
+- A resposta de crise é o texto fixo em `servidor/textos.py`, definido no protocolo de crise (`docs/seguranca/protocolo_crise.md`).
+- **Versão real pronta**: regras + modelo, que carrega de `modelos/seguranca/detector.joblib`. Para treinar de novo: `python -m modelos.seguranca.treinar`. A lista de testes (`experimento/seguranca.json` e `seguranca_saida.json`) roda em `testes/test_seguranca.py`.
 
 ## Tema · `servidor/partes/tema.py`
 
