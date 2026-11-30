@@ -71,7 +71,7 @@ Ao terminar: liste o que mudou e como eu testo.
 ## F4 · Clustering (RF-05)
 
 - [x] **T-4.1 🤖** Notebook `01_eda_textos.ipynb` com `legado/data_to_be_cleansed.csv`: tamanhos, vocabulário, balanceamento, duplicados. · *Pronto quando:* gráficos + 5 observações escritas.
-- [ ] **T-4.2 🤖** `03_clustering.ipynb`: vetorização, PCA (+ t-SNE/UMAP), K-means, escolha de k (cotovelo + silhouette). · *Pronto quando:* ≥ 1 gráfico dos grupos e justificativa de k.
+- [x] **T-4.2 🤖** `03_clustering.ipynb`: vetorização, PCA (+ t-SNE/UMAP), K-means, escolha de k (cotovelo + silhouette). · *Pronto quando:* ≥ 1 gráfico dos grupos e justificativa de k.
 - [ ] **T-4.3 👤** Interpretação: palavras características por grupo, tabela grupos × temas, grupo de solidão? Texto técnico + texto em linguagem simples. · *Pronto quando:* responde PN3.
 - [ ] **T-4.4 🤖** Refazer com a **base limpa do Integrante 1**, quando chegar. · *Pronto quando:* resultados atualizados.
 - [ ] **T-4.5 👤** Mandar o capítulo ao **Integrante 1** (relatório).
