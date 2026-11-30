@@ -15,7 +15,7 @@ Quem conversa com o mAInd pode estar fragilizado e conta coisas muito pessoais. 
 
 | Decisão | Como funciona hoje |
 |---|---|
-| **Onde** | Só no computador onde o servidor roda (`dados/conversas.db`). Na versão hospedada no Hugging Face Spaces, esse computador é o servidor do Space: o banco fica no disco do contêiner, que é apagado a cada reinício, e só quem administra o Space tem acesso. |
+| **Onde** | Só no computador onde o servidor roda (`dados/conversas.db`). Nada vai para outro servidor do grupo. |
 | **O que** | O texto das mensagens, a ação (crise, encaminhar...) e o tema. Sem nome, e-mail, IP ou qualquer dado de identificação. |
 | **Por quê** | Para o bot lembrar o que já foi dito na mesma conversa. Sem isso, cada resposta ignora as anteriores. |
 | **Por quanto tempo** | Até a pessoa apagar, ou no máximo 30 dias parada: quando o servidor liga, as conversas sem atividade há mais de 30 dias são apagadas sozinhas (`MAIND_RETER_DIAS` no `.env`). |
