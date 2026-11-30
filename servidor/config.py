@@ -41,6 +41,7 @@ class Config:
     historico_max: int = 20            # quantas mensagens anteriores vão para as partes e para a IA
     timeout_ia_s: float = 20.0
     porta: int = 8000
+    host: str = "127.0.0.1"          # 0.0.0.0 para aceitar conexões de fora (Docker, hospedagem)
 
     def ligada(self, parte: str) -> bool:
         return self.partes.get(parte, True)
@@ -67,4 +68,5 @@ def carregar() -> Config:
         historico_max=int(os.getenv("MAIND_HISTORICO_MAX", "20")),
         timeout_ia_s=float(os.getenv("MAIND_TIMEOUT_IA_S", "20")),
         porta=int(os.getenv("MAIND_PORTA", "8000")),
+        host=os.getenv("MAIND_HOST", "127.0.0.1").strip() or "127.0.0.1",
     )
