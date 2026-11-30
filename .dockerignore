@@ -1,0 +1,12 @@
+.env
+.git
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+dados/*.db
+dados/*.db-*
+experimento/resultados
+conhecimento/src/.cache_embeddings.npz
+TAREFAS.md
