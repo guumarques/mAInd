@@ -9,13 +9,15 @@
 
 **Divisão:** Bianca, Bruno e Breno apresentam os slides; Gustavo e Lucas mostram a prática; Gustavo também apresenta o experimento.
 
-| Quem | Papel | O que apresenta | Tempo |
-|---|---|---|---|
-| Bianca | Slides | Capa, problema, motivação e proposta | 2:00 |
-| Bruno | Slides | Como funciona; limites e encerramento | 1:45 |
-| Breno | Slides | Perguntas e dados; resultados do tema e do risco | 2:15 |
-| Gustavo | Prática + slide | Ligar o sistema, conversa, intenção, memória e tema; experimento | 4:00 |
-| Lucas | Prática | Biblioteca e exercícios, páginas de tema, segurança e crise | 3:00 |
+| Quem | Papel | Slides | O que apresenta | Tempo |
+|---|---|---|---|---|
+| Bianca | Slides | 1, 2, 3 e 4 | Capa, problema, motivação e proposta | 2:00 |
+| Bruno | Slides | 5 e 8 | Como funciona; limites e encerramento | 1:45 |
+| Breno | Slides | 6 e 7 (cards "Tema do texto" e "Risco por questionário") | Perguntas e dados; resultados do tema e do risco | 2:15 |
+| Gustavo | Prática + slide | 7 (card "Experimento", o terceiro, à direita) | Ligar o sistema, conversa, intenção, memória e tema; experimento | 4:00 |
+| Lucas | Prática | nenhum | Biblioteca e exercícios, páginas de tema, segurança e crise | 3:00 |
+
+Os slides são: 1 capa · 2 o problema · 3 a motivação · 4 a proposta · 5 como funciona · 6 perguntas e dados · 7 resultados · 8 limites e encerramento. O slide 7 tem três cards: o Breno apresenta os dois primeiros e passa a palavra para o Gustavo, que apresenta o terceiro.
 
 Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas) → Breno → Gustavo → Bruno.
 
@@ -53,7 +55,7 @@ Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas)
 
 ### Breno · slide 6: perguntas e dados (1:00)
 
-> As perguntas de negócio viraram problemas de machine learning. A principal: dá para saber o tema do sofrimento a partir do texto livre? Isso é classificação supervisionada. Usamos 4.635 posts do Reddit em cinco temas, depois de limpar os vazios e os duplicados. O rótulo é o fórum onde o post foi publicado, não um diagnóstico.
+> As perguntas de negócio viraram problemas de machine learning, e cada linha desta tabela é uma delas. A principal: dá para saber o tema do sofrimento a partir do texto livre? Isso é classificação supervisionada. Usamos 4.635 posts do Reddit em cinco temas, depois de limpar os vazios e os duplicados. O rótulo é o fórum onde o post foi publicado, não um diagnóstico.
 >
 > Na análise exploratória e no agrupamento com K-Means, achamos dois grupos de ruído que ninguém esperava, links do YouTube e enquetes. Vimos também que solidão não forma um grupo próprio: aparece em um quarto dos desabafos. Por isso ela virou conteúdo da biblioteca, e não um tema do modelo.
 >
