@@ -25,7 +25,7 @@ Ao terminar: liste o que mudou e como eu testo.
 - [x] **T-0.1 👤** Combinar com o **Integrante 5**: onde fica o conteúdo compartilhado (D2), se o `temas.js` passa a ser gerado, e se o formato de `Trecho` do `CONTRATOS.md` está bom. · *Pronto quando:* decisão anotada no spec (seção 11).
 - [x] **T-0.2 👤** Combinar com o **Integrante 1**: "solidão" entra no modelo de tema ou só conteúdo; quando chega a base limpa. · *Pronto quando:* decisão anotada.
 - [x] **T-0.3 👤** Combinar com o **Integrante 4**: como marcar exercícios (D7) e quando o bot os oferece. · *Pronto quando:* decisão anotada.
-- [ ] **T-0.4 👤** Perguntar ao professor (mentoria): embeddings pré-treinados valem como modelo do grupo? Grupo de 5? Data de apresentação? · *Pronto quando:* respostas anotadas.
+- [x] **T-0.4 👤** Perguntar ao professor (mentoria): embeddings pré-treinados valem como modelo do grupo? Grupo de 5? Data de apresentação? · *Pronto quando:* respostas anotadas. *(Encerrada sem mentoria em 2026-11-29; registrar em T-6.4.)*
 - [x] **T-0.5 🤖** Criar a estrutura de pastas do `plan.md` §1 (arquivos vazios com `.gitkeep`) e `requirements.txt` com as dependências novas, versão fixada. · *Pronto quando:* `pip install -r requirements.txt` roda limpo.
 
 ## F1 · Biblioteca (RF-01, RF-02)
@@ -106,3 +106,4 @@ Em paralelo, quando quiser: T-4.1, T-4.2, T-0.4. Depois: F5 e F6.
 |---|---|---|
 | 2026-11-24 | T-0.1: Conteúdo compartilhado em `conhecimento/biblioteca/`; `temas.js` gerado; contrato de `Trecho` e `buscar()` mantidos. | Integrante 3 e Integrante 5 |
 | 2026-11-24 | T-0.2: "Solidão" fica apenas como conteúdo informativo na biblioteca (RF-01) e busca, sem entrar no modelo supervisionado de tema; base limpa chega na Fase 4 (usa `legado/` até lá). | Integrante 3 e Integrante 1 |
+| 2026-11-29 | T-0.4: Não foi possível consultar o professor (mentoria); pendências ficam para registro no encerramento (T-6.4). | Integrante 3 |
