@@ -1,0 +1,12 @@
+[
+  {"id":"d01","pergunta":"a respiração fica curta quando fico nervoso","trecho_certo":["Sinais comuns da ansiedade"],"tema":"ansiedade"},
+  {"id":"d02","pergunta":"estou sem esperança sobre o futuro","trecho_certo":["Sinais comuns da depressão"],"tema":"depressao"},
+  {"id":"d03","pergunta":"demais coisas para fazer estão me esgotando","trecho_certo":["O que é estresse"],"tema":"estresse"},
+  {"id":"d04","pergunta":"passo de semanas agitadas para semanas apagadas","trecho_certo":["O que é bipolaridade"],"tema":"bipolaridade"},
+  {"id":"d05","pergunta":"temo críticas e evito ficar perto","trecho_certo":["Sinais comuns de padrões de personalidade"],"tema":"personalidade"},
+  {"id":"d06","pergunta":"vivo na companhia de pessoas mas me sinto excluído","trecho_certo":["O que é solidão"],"tema":"solidao"},
+  {"id":"d07","pergunta":"posso fazer exercícios sentindo o corpo","trecho_certo":["Exercício: atenção ao presente"],"tema":null},
+  {"id":"d08","pergunta":"ensinar a inspirar e soltar o ar devagar","trecho_certo":["Exercício: respiração com ritmo lento"],"tema":null},
+  {"id":"d09","pergunta":"o trabalho mudou meu sono e minhas emoções","trecho_certo":["Sinais comuns do estresse","Sinais comuns da ansiedade"],"tema":null},
+  {"id":"d10","pergunta":"perdi amigos e estou desistindo das atividades","trecho_certo":["Sinais comuns da solidão","Sinais comuns da depressão"],"tema":null}
+]
