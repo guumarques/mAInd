@@ -28,20 +28,10 @@ A chave do Gemini (`MAIND_IA_CHAVE`) é gratuita e se cria em https://aistudio.g
 
 ```bash
 docker build -t maind .
-docker run --rm -p 8000:7860 -e MAIND_IA_CHAVE=sua_chave maind
+docker run --rm -p 8000:8000 --env-file .env maind
 ```
 
-Abra **http://127.0.0.1:8000**. A imagem já vem com o modelo de embeddings, então não há download na primeira mensagem. A chave entra só na hora de rodar, nunca na imagem.
-
-### Hospedado (Hugging Face Spaces)
-
-O mesmo `Dockerfile` roda num Space gratuito do Hugging Face, e quem só quer usar o mAInd abre um link, sem instalar nada nem precisar da chave.
-
-1. Crie o Space em https://huggingface.co/new-space (SDK **Docker**, plano gratuito).
-2. Em *Settings → Variables and secrets*, crie o secret `MAIND_IA_CHAVE` com a chave do Gemini.
-3. Publique o código: `pip install huggingface_hub`, `hf auth login` e `python deploy/publicar_space.py <usuario>/<nome-do-space>`.
-
-O script envia só o que está no último commit, nunca o `.env` nem o banco de conversas. Cuidados: quem tiver o link usa a cota diária gratuita da mesma chave; o Space dorme depois de 48 h sem uso e leva uns minutos para acordar; e as conversas ficam no servidor do Hugging Face, num disco que é apagado a cada reinício.
+Crie o `.env` antes, como acima. Abra **http://127.0.0.1:8000**. Assim o projeto roda igual em qualquer computador com Docker, sem instalar Python nem as bibliotecas. A imagem já vem com o modelo de embeddings, então não há download na primeira mensagem. A chave do Gemini vem do `.env` na hora de rodar e nunca entra na imagem. As conversas ficam dentro do contêiner e somem quando ele é desligado.
 
 Para rodar os testes: `python -m pytest`.
 
@@ -100,4 +90,4 @@ Tudo pelo arquivo `.env` (modelo em [`.env.example`](.env.example)). O `.env` gu
 
 ## Privacidade
 
-As conversas ficam só no computador onde o servidor roda (`dados/conversas.db`; na versão hospedada, no servidor do Hugging Face, apagado a cada reinício), o botão "Apagar conversa" do chat as remove e as paradas há mais de 30 dias são apagadas sozinhas quando o servidor liga. As mensagens passam pelo Gemini (Google) para a resposta ser escrita; no plano gratuito, o Google pode usá-las, e o site avisa isso antes da primeira conversa. Com `MAIND_GUARDAR_CONVERSAS=0`, nada é gravado.
+As conversas ficam só no computador onde o servidor roda (`dados/conversas.db`), o botão "Apagar conversa" do chat as remove e as paradas há mais de 30 dias são apagadas sozinhas quando o servidor liga. As mensagens passam pelo Gemini (Google) para a resposta ser escrita; no plano gratuito, o Google pode usá-las, e o site avisa isso antes da primeira conversa. Com `MAIND_GUARDAR_CONVERSAS=0`, nada é gravado.
