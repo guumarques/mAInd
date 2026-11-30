@@ -57,7 +57,7 @@ O professor autorizou usar uma IA pronta para **redigir** as respostas, desde qu
 - **Cada parte é um arquivo** em `servidor/partes/`, com um contrato fixo (`CONTRATOS.md`). Isso permitiu que cinco pessoas trabalhassem ao mesmo tempo: cada parte começou com uma versão provisória e foi trocada pela real sem mexer no resto.
 - **Se uma parte falha**, o servidor segue com o que tem; se a IA falha, aparece uma resposta acolhedora de reserva. Se a segurança falhar, uma rede mínima de expressões óbvias (`servidor/rede_minima.py`) garante que uma crise explícita nunca passe.
 - **Cada parte pode ser ligada ou desligada** pelo `.env` (`MAIND_PERFIL`), o que torna possível o experimento comparativo.
-- **Site** (`frontend/`): HTML, CSS e JS puros. Mostra o aviso inicial, a conversa, a crise com botão para ligar 188, as fontes usadas e as páginas de cada tema com exercícios guiados. **O tema escolhido e as probabilidades não aparecem para quem conversa**, porque soariam como diagnóstico. Eles ficam no painel de bastidores "Análise do modelo", aberto só em `chat.html?analise=1`, para a apresentação e para o grupo.
+- **Site** (`frontend/`): HTML, CSS e JS puros. Mostra o aviso inicial, a conversa, a crise com botão para ligar 188, as fontes usadas e as páginas de cada tema com exercícios guiados. **Na conversa não aparece rótulo de tema nem porcentagem**, porque soaria como diagnóstico. O painel lateral "Análise do modelo" mostra a decisão do bot (seguir com o assunto, pedir detalhes, conversa ou crise) e a probabilidade de cada tema, com a linha do limiar.
 
 ## 4. Dados
 

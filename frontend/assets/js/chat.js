@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     "Meu humor muda muito: semanas de euforia e depois fico mal",
   ];
 
-  const STATUS_TXT = { ok: "", falhou: "falhou", desligada: "desligada", pulada: "pulada" };
 
   // A conversa é lembrada neste navegador, para o botão "Apagar conversa" continuar funcionando
   // depois de recarregar a página (cuidados éticos: a pessoa apaga quando quiser).
@@ -26,7 +25,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     try { id ? localStorage.setItem("maind_sessao", id) : localStorage.removeItem("maind_sessao"); } catch {}
   }
   let ocupado = false;
-  const historico = [];
 
   // ---------- botões e ícones ----------
   send.innerHTML = I.send;
@@ -59,24 +57,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     shell.classList.toggle("panel-off", !on);
     panelBtn.setAttribute("aria-pressed", String(on));
   }
-  // O painel "Análise do modelo" é uma visão de bastidores (para a apresentação e para o grupo):
-  // probabilidades de tema na tela da própria pessoa pareceriam um diagnóstico. Só aparece com
-  // chat.html?analise=1.
-  const ANALISE = new URLSearchParams(location.search).has("analise");
-  if (!ANALISE) {
-    panelBtn.hidden = true;
-    $("panel").hidden = true;
-    setPanel(false);
-  } else {
-    setPanel(window.innerWidth >= 1024);
-  }
+  setPanel(window.innerWidth >= 1024);
   panelBtn.addEventListener("click", () => setPanel(shell.classList.contains("panel-off")));
   $("scrim").addEventListener("click", () => setPanel(false));
 
   resetBtn.addEventListener("click", async () => {
     if (ocupado) return;
     await MaindAPI.apagar(sessaoId);
-    guardarSessao(null); historico.length = 0;
+    guardarSessao(null);
     inner.querySelectorAll(".msg").forEach((m) => m.remove());
     $("empty").style.display = "";
     limparPainel();
@@ -96,12 +84,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       $("demo-note").innerHTML = '<div class="demo-note"><b>Modo demonstração.</b> O servidor não respondeu, então um classificador simples de palavras-chave está rodando no navegador. Inicie o servidor (<code>python -m servidor</code>) para usar o sistema real.</div>';
     } else if (provisorio) {
       const prov = Object.values(MaindAPI.info.partes || {}).filter((p) => p.provisoria).length;
-      $("demo-note").innerHTML = `<div class="demo-note"><b>Partes provisórias.</b> ${prov} etapa(s) ainda devolvem resultados fixos enquanto os modelos reais não chegam. Veja abaixo, em Pipeline.</div>`;
+      $("demo-note").innerHTML = `<div class="demo-note"><b>Partes provisórias.</b> ${prov} etapa(s) ainda devolvem resultados fixos enquanto os modelos reais não chegam.</div>`;
     } else {
       $("demo-note").innerHTML = "";
     }
     $("limiar-txt").textContent = `${Math.round(MaindAPI.limiar * 100)}%`;
-    renderTrace(null);
   }
   atualizarStatus();
   limparPainel();
@@ -157,10 +144,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         bubble.classList.remove("streaming");
         if (r.acao === "crise") el.classList.add("crise");
         el.querySelector(".extra").innerHTML = extras(r);
-        const tag = !ANALISE ? "" : r.acao === "encaminhar" && r.tema
-          ? `<span class="tag-tema">${esc(r.tema.nome)} · ${(r.confianca * 100).toFixed(0)}%</span>`
-          : r.acao === "pedir_detalhes" ? '<span class="tag-tema">confiança baixa</span>' : "";
-        el.querySelector(".meta").innerHTML = `mAInd · ${hora()} ${tag}`;
+        el.querySelector(".meta").innerHTML = `mAInd · ${hora()}`;
         scrollFim();
       },
     };
@@ -169,7 +153,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function extras(r) {
     let html = "";
     // Sem cartão de tema na conversa: mostrar à pessoa o tema que o modelo escolheu soaria como
-    // diagnóstico. O tema só aparece no painel de bastidores (chat.html?analise=1).
+    // diagnóstico. O painel "Análise do modelo" mostra as probabilidades de cada tema.
     if (r.acao === "crise") {
       html += `<div class="route crise">
           <div class="t"><span class="caption">Apoio agora · 24h · gratuito</span><div class="num" style="margin-top:6px">CVV 188</div></div>
@@ -218,39 +202,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   function limparPainel() {
     $("result-block").innerHTML = '<div class="panel-empty">Envie uma mensagem para ver o que o mAInd entendeu.</div>';
     renderProbs($("probs"), NOMES.map((n) => ({ nome: n, p: 0 })), MaindAPI.limiar);
-    $("history").innerHTML = '<span class="b-xs faint">Nada ainda.</span>';
-    renderTrace(null);
-  }
-
-  function renderTrace(r) {
-    const live = MaindAPI.modo === "servidor";
-    let passos;
-    if (live && r && r.etapas) {
-      passos = r.etapas.map((e) => ({
-        nome: e.nome, desc: [e.descricao, e.detalhe].filter(Boolean).join(" · "),
-        status: e.status, ms: e.ms, prov: e.provisoria,
-      }));
-    } else if (live && MaindAPI.info && MaindAPI.info.partes) {
-      const nomes = { seguranca_entrada: "Segurança na entrada", intencao: "Intenção", tema: "Tema",
-                      conhecimento: "Conhecimento", ia: "Conversa com a IA", seguranca_saida: "Revisão da resposta" };
-      passos = Object.entries(MaindAPI.info.partes).map(([id, p]) => ({
-        nome: nomes[id] || id, desc: p.descricao, status: p.ligada ? "" : "desligada", ms: null, prov: p.provisoria,
-      }));
-    } else {
-      passos = [
-        { nome: "regra de crise (palavras de risco)" },
-        { nome: "contagem de palavras-chave (demo)" },
-        { nome: "softmax das contagens (demo)" },
-        { nome: `limiar de confiança · ${Math.round(MaindAPI.limiar * 100)}%` },
-      ];
-    }
-    $("trace").innerHTML = passos.map((p, i) => {
-      const st = STATUS_TXT[p.status] || "";
-      return `<li class="${p.status === "pulada" || p.status === "desligada" ? "off" : ""}${p.status === "falhou" ? " falhou" : ""}">
-        <b>${String(i + 1).padStart(2, "0")}</b>
-        <span class="step-txt">${esc(p.nome)}${p.prov ? ' <span class="prov">provisória</span>' : ""}${p.desc ? `<small>${esc(p.desc)}</small>` : ""}</span>
-        ${st ? `<span class="ms">${st}</span>` : p.ms != null ? `<span class="ms">${p.ms} ms</span>` : ""}</li>`;
-    }).join("") + (r && r.latencia_ms != null ? `<li class="total"><b>Σ</b><span class="step-txt">tempo total</span><span class="ms">${r.latencia_ms} ms</span></li>` : "");
   }
 
   function atualizarPainel(texto, r, final) {
@@ -273,24 +224,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         <div class="decision">${decisao}</div></div>`;
       renderProbs($("probs"), NOMES.map((n) => ({ nome: n, p: 0 })), MaindAPI.limiar);
     } else if (r.probabilidades && r.probabilidades.length) {
-      $("result-block").innerHTML = `<div class="card result">
-        <div class="row"><span class="caption">${r.acao === "encaminhar" ? "Tema identificado" : "Tema incerto"}</span><span class="conf">${(r.confianca * 100).toFixed(1)}%</span></div>
-        ${r.acao === "encaminhar"
-          ? `<div class="tema-nome">${esc(r.tema.nome)}</div>`
-          : `<div class="tema-nome">Sem tema claro</div><div class="incerto">mais provável: ${r.tema ? esc(r.tema.nome) : "—"}</div>`}
-        <div class="decision">${decisao}</div></div>`;
+      // Sem cartão "Tema identificado: X · 63%": isso soaria como diagnóstico. O cartão mostra só
+      // a decisão do bot; as probabilidades ficam no gráfico abaixo.
+      $("result-block").innerHTML = `<div class="card result"><span class="caption">Decisão do mAInd</span>
+        <div class="tema-nome" style="margin-top:6px">${r.acao === "encaminhar" ? "Seguir com o assunto" : "Pedir mais detalhes"}</div>
+        <div class="decision">${decisao}${r.intencao ? ` · ${intencao}` : ""}</div></div>`;
       renderProbs($("probs"), r.probabilidades, r.limiar ?? MaindAPI.limiar);
     }
-    renderTrace(final ? r : null);
-    if (!final) return;
-
-    historico.unshift({ texto, r });
-    $("history").innerHTML = historico.slice(0, 8).map(({ texto, r }) => {
-      const lado = r.acao === "crise" ? "crise" : r.acao === "conversa" ? "conversa"
-        : r.acao === "pedir_detalhes" ? `incerto ${(r.confianca * 100).toFixed(0)}%`
-        : `${esc(r.tema.nome)} ${(r.confianca * 100).toFixed(0)}%`;
-      return `<div class="item"><span title="${esc(texto)}">${esc(texto)}</span><span>${lado}</span></div>`;
-    }).join("");
   }
   // reabre a conversa guardada (se o servidor ainda a tiver)
   if (sessaoId) {
