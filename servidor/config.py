@@ -41,7 +41,7 @@ class Config:
     historico_max: int = 20            # quantas mensagens anteriores vão para as partes e para a IA
     timeout_ia_s: float = 20.0
     porta: int = 8000
-    host: str = "127.0.0.1"          # 0.0.0.0 para aceitar conexões de fora (Docker, hospedagem)
+    host: str = "127.0.0.1"          # 0.0.0.0 para aceitar conexões de fora (Docker)
 
     def ligada(self, parte: str) -> bool:
         return self.partes.get(parte, True)

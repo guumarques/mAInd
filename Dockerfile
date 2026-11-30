@@ -1,12 +1,12 @@
 # mAInd em um contêiner: API + site no mesmo endereço.
 #   docker build -t maind .
-#   docker run --rm -p 8000:7860 -e MAIND_IA_CHAVE=... maind     → http://127.0.0.1:8000
-# A chave do Gemini entra só na hora de rodar (ou como secret da hospedagem), nunca na imagem.
+#   docker run --rm -p 8000:8000 --env-file .env maind     → http://127.0.0.1:8000
+# A chave do Gemini entra só na hora de rodar (pelo .env), nunca na imagem.
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     HOME=/app HF_HOME=/app/.cache/huggingface \
-    MAIND_HOST=0.0.0.0 MAIND_PORTA=7860
+    MAIND_HOST=0.0.0.0 MAIND_PORTA=8000
 
 WORKDIR /app
 
@@ -22,5 +22,5 @@ RUN python -c "import conhecimento.src.indice as i; assert i.B2_VETORES is not N
  && mkdir -p dados && chown -R 1000:1000 /app
 
 USER 1000
-EXPOSE 7860
+EXPOSE 8000
 CMD ["python", "-m", "servidor"]
