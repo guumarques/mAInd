@@ -5,6 +5,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from conhecimento.src.indice import TRECHOS, buscar_b1
+from conhecimento.src.indice import buscar_b2
 from servidor.contratos import Trecho
 
 
@@ -66,7 +67,7 @@ def avaliar(
 def tabela() -> str:
     linhas = ["metodo | Recall@1 | Recall@3 | MRR"]
     linhas.append("--- | ---: | ---: | ---:")
-    metodos = {"B0": buscar_b0, "B1": buscar_b1}
+    metodos = {"B0": buscar_b0, "B1": buscar_b1, "B2": buscar_b2}
 
     for nome, metodo in metodos.items():
         metricas = avaliar(metodo)
