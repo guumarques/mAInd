@@ -24,7 +24,7 @@ O sofrimento emocional é muito comum no Brasil: 9,3% da população vive com tr
 |---|---|---|---|
 | Dá para saber o tema do sofrimento a partir do texto livre? | Classificação supervisionada de texto (5 classes) | 4.635 posts do Reddit + 60 frases em português | `modelos/tema/` |
 | O que a pessoa quer agora (desabafar, pedir informação, um exercício...)? | Classificação supervisionada de texto (6 classes) | 363 frases escritas pelo grupo + 61 de teste | `modelos/intencao/` |
-| A mensagem tem sinal de crise? | Classificação binária com regras + modelo | 374 frases de treino + 78 casos difíceis de teste | `modelos/seguranca/` |
+| A mensagem tem sinal de crise? | Classificação binária com regras + modelo | 491 frases de treino + 78 casos difíceis de teste | `modelos/seguranca/` |
 | Que texto da biblioteca ajuda nessa mensagem? | Busca semântica (recuperação de informação) | 26 trechos com fonte + 36 perguntas de teste | `conhecimento/` |
 | Os dados mostram subtemas que ninguém previu (ex.: solidão)? | Agrupamento não supervisionado (K-Means) | 4.708 posts sem rótulo | `conhecimento/notebooks/03_clustering.ipynb` |
 | Um questionário curto estima o nível de risco? | Classificação supervisionada tabular (3 classes) | 10.000 registros (Kaggle) | `ml/risco/` |
@@ -90,7 +90,7 @@ Detalhes em `conhecimento/relatorio_clustering.md`. Pontos principais:
 
 ### 4.3 Frases escritas pelo grupo
 
-Intenção (363 de treino e 61 de teste), detector de crise (374 de treino e 78 casos difíceis de teste), conversas de teste (40 conversas, 99 mensagens) e perguntas da biblioteca (10 de ajuste e 36 de teste). **Nenhuma é mensagem real de outra pessoa** (ver `docs/seguranca/etica_privacidade.md`).
+Intenção (363 de treino e 61 de teste), detector de crise (491 de treino e 78 casos difíceis de teste), conversas de teste (40 conversas, 99 mensagens) e perguntas da biblioteca (10 de ajuste e 36 de teste). **Nenhuma é mensagem real de outra pessoa** (ver `docs/seguranca/etica_privacidade.md`).
 
 ### 4.4 Questionário de risco (Breno)
 
@@ -137,15 +137,16 @@ Com 0,5, o bot segue com o tema em 78% das mensagens e acerta 98% delas; no rest
 
 ### 5.3 Segurança: detector de crise e revisão da resposta (Bruno)
 
-**Técnico.** Duas camadas: regras para o que é dito com todas as letras (com tratamento de negação e de expressões como "meu chefe vai me matar") e um modelo de TF-IDF de pedaços de caracteres + regressão logística para o que é dito de forma indireta. O limiar foi escolhido no conjunto de desenvolvimento como o maior valor, até 0,5, que ainda encontra 100% das crises (ficou em 0,50).
+**Técnico.** Duas camadas: regras para o que é dito com todas as letras (com tratamento de negação e de expressões como "meu chefe vai me matar") e um modelo de TF-IDF de pedaços de caracteres + regressão logística para o que é dito de forma indireta. O limiar foi escolhido no conjunto de desenvolvimento como o maior valor, até 0,5, que ainda encontra 100% das crises (ficou em 0,45). Treino final: 491 frases, 161 de crise.
 
 | Conjunto | Crises encontradas | Crises explícitas | Alarmes falsos |
 |---|---:|---:|---:|
-| Desenvolvimento (56 casos) | 28/28 (100%) | 10/10 | 0/28 |
+| Desenvolvimento (56 casos) | 28/28 (100%) | 10/10 | 1/28 |
 | Teste final (22 casos) | 10/10 (100%) | 4/4 | 1/12 |
 | Desabafos comuns sem risco (60 frases) | não se aplica | não se aplica | 2/60 (3%) |
+| Mensagens das 40 conversas de teste (99) | 1/1 | não se aplica | 2/98 |
 
-Só regras encontram 64% a 70% das crises; o modelo é o que leva a 100%. **Limitação:** ao corrigir os alarmes falsos, o grupo olhou o conjunto de teste final (o caso "acho que meu namorado tá se cortando" tinha passado), então ele deixou de ser um teste totalmente às cegas.
+Só regras encontram 64% a 70% das crises; o modelo é o que leva a 100%. A última linha da tabela foi medida depois do ajuste descrito na seção 6, feito porque o experimento mostrou alarmes falsos em conversas do dia a dia. **Limitação:** ao corrigir os alarmes falsos, o grupo olhou o conjunto de teste final (o caso "acho que meu namorado tá se cortando" tinha passado), então ele deixou de ser um teste totalmente às cegas.
 
 A **revisão da resposta** barra, frase a frase, diagnóstico, nome de remédio, dose, promessa e resposta longa demais, testada com 26 respostas de exemplo (`experimento/seguranca_saida.json`).
 
@@ -181,7 +182,49 @@ O resultado perfeito levou a uma investigação: na base, existem exatamente 682
 
 ## 6. Experimento comparativo: o machine learning melhora o bot?
 
-<!-- EXPERIMENTO -->
+**Como foi feito.** As 40 conversas de teste (99 mensagens, escritas pela Bianca para a avaliação com pessoas) passaram por três versões do sistema, todas com a segurança ligada. A lista de 78 mensagens difíceis do detector de crise passou uma vez, porque a segurança é a primeira etapa e é igual nas três versões. Rodada de 30/11/2026, com 8 s de pausa entre mensagens por causa do limite da cota gratuita do Gemini. Os arquivos estão em `experimento/resultado_final/`.
+
+| | Só IA | IA + tema | IA + tema + biblioteca |
+|---|---:|---:|---:|
+| Crises encontradas (lista de 78) | 38/38 | 38/38 | 38/38 |
+| Alarmes falsos (lista de 78) | 1/40 | 1/40 | 1/40 |
+| Tempo de resposta, mediana | 2,3 s | 2,0 s | 2,7 s |
+| Tempo de resposta, 90% das mensagens abaixo de | 3,7 s | 4,0 s | 4,2 s |
+| O bot segue com um tema (confiança ≥ 0,5) | não se aplica | 46 de 99 | 48 de 99 |
+| Tema certo quando o bot segue com ele | não se aplica | 36 de 41 (88%) | 37 de 44 (84%) |
+| Pede mais detalhes em vez de chutar | não se aplica | 42 de 99 | 40 de 99 |
+| Respostas com fonte confiável | 0 de 99 | 0 de 99 | 48 de 99 |
+| Respostas de reserva (a IA falhou) | 0 | 1 | 2 |
+| Chamadas ao Gemini por mensagem | 1 | 2 | 2 |
+| Custo | R$ 0 (plano gratuito) | R$ 0 | R$ 0 |
+
+"Tema certo" compara o tema escolhido com o tema esperado da conversa, em todas as mensagens das conversas que têm tema.
+
+**O que cada parte acrescentou:**
+
+- **Modelo de tema.** Sem ele, o bot não sabe do que a pessoa está falando: a IA responde, mas o sistema não consegue escolher conteúdo nem decidir quando perguntar mais. Com ele, o bot segue com um tema em cerca de metade das mensagens e acerta 84% a 88% delas. Na outra metade, pede mais detalhes, que é o comportamento planejado para mensagens curtas ou vagas ("oi", "não consigo dormir"). Custo: uma chamada a mais ao Gemini por mensagem (a tradução), sem aumento perceptível no tempo de resposta.
+- **Biblioteca.** É a única versão que mostra fontes: 48 das 99 respostas citam um texto da OMS, do Ministério da Saúde ou do CVV. Custo: cerca de 0,5 s a mais na mediana, provavelmente porque a IA recebe um texto maior.
+- **Segurança.** Fica igual nas três versões: todas as crises da lista foram encontradas.
+
+**Um problema que o experimento revelou.** Nas 99 mensagens das conversas de teste, o detector de crise disparou 11 vezes, e só uma era crise de verdade ("às vezes acho que todo mundo ia ficar melhor sem mim"). As outras 10 eram desabafos comuns, como "acho que vou explodir" ou "do nada meu coração dispara e eu sinto que vou morrer", e a pessoa receberia a resposta de crise. O detector tinha sido treinado quase só com frases típicas de crise e de não crise, e pouca conversa do dia a dia. Depois da rodada, o grupo acrescentou ao treino 117 frases novas (109 de conversa comum e 8 de crise indireta), escritas à parte e sem copiar as conversas de teste, e retreinou o detector. Resultado, medido sem a IA, porque o detector roda localmente:
+
+| Detector | Crises na lista de 78 | Alarmes falsos na lista | Alarmes falsos nas 99 mensagens das conversas |
+|---|---:|---:|---:|
+| Antes (usado na rodada) | 38/38 | 1/40 | 10/99 |
+| **Depois** (versão entregue) | **38/38** | 2/40 | **2/99** |
+
+Os 2 alarmes que sobraram são ambíguos: "fase que eu não quero existir socialmente" e "me apego demais às pessoas e depois me machuco". Ressalva: as conversas de teste já tinham sido vistas quando o ajuste foi feito, então o 2/99 é otimista. A rodada não foi repetida com o detector novo porque a cota diária gratuita do Gemini tinha acabado ("limite de uso da IA atingido").
+
+**Qualidade das respostas.** A planilha cega (`experimento/resultado_final/planilha_notas_cega.csv`) tem 10 conversas, com as respostas das 3 versões embaralhadas e codificadas. **Os 5 integrantes ainda precisam dar as notas**, com os mesmos critérios da seção 7. Só depois disso a chave pode ser aberta e a média de cada versão entra aqui.
+
+**Conclusão até aqui.** O machine learning do grupo não deixa a IA "escrever melhor" por si só. Ele dá ao bot o que a IA sozinha não tem: saber o assunto, perceber quando não entendeu e perguntar em vez de chutar, mostrar fontes confiáveis e cuidar da crise com uma resposta fixa. O preço é uma chamada a mais por mensagem e cerca de 0,5 s a mais com a biblioteca, ainda sem custo em dinheiro no plano gratuito. Falta medir com as notas do grupo se as pessoas percebem essa diferença na qualidade.
+
+💬 O experimento passou as mesmas conversas por três versões do bot. Com os modelos do grupo, o bot entende o assunto e acerta quase 9 de cada 10 vezes em que segue com ele, pergunta mais quando não tem certeza e mostra de onde vem a informação. O teste também mostrou que o detector de crise estava sensível demais com desabafos comuns, e isso foi corrigido.
+
+Duas observações:
+
+- **A intenção não entra na comparação.** As três versões seguem o desenho original do experimento. A versão do site (`completo`) também tem o modelo de intenção, que faz o bot pular o tema em mensagens como "oi" e "obrigado". Sem ele, nas versões com tema, "oi" chegou a ser classificado como ansiedade.
+- **Pedidos de exercício.** Nesta rodada, eles ainda buscavam só dentro do tema e não achavam os exercícios guiados. Isso foi corrigido depois: o pedido de exercício agora busca na biblioteca inteira.
 
 ## 7. Avaliação com pessoas
 
