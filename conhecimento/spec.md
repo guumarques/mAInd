@@ -41,7 +41,7 @@ Por que existe: sem uma biblioteca revisada, a IA pode errar ou inventar informa
 
 - **RF-01 Biblioteca.** Um texto em português por tema: ansiedade, depressão, estresse, bipolaridade, personalidade e solidão. Cada um tem: o que é, sinais comuns, o que costuma ajudar, quando procurar profissional.
   - Linguagem simples e acolhedora; sem diagnóstico, sem remédio, sem promessa.
-  - **Todo trecho tem `fonte_url`** (CVV, Ministério da Saúde, OMS, SUS).
+  - **Todo trecho aprovado tem `fonte_url` verificado** (CVV, Ministério da Saúde, OMS, SUS). Se a fonte ainda não estiver confirmada, deixar o campo vazio e marcar `TODO: conferir fonte`; o trecho continua rascunho e não conta como conteúdo completo.
   - Escrito com palavras do grupo (nada copiado das fontes).
   - Revisado por **outra pessoa** do grupo antes de valer.
 - **RF-02 Fonte única.** Site e bot usam o **mesmo conteúdo** (hoje `frontend/assets/js/temas.js`). Não podem existir duas versões. Combinar com o Integrante 5.
@@ -110,7 +110,7 @@ Diagnóstico; conteúdo clínico; qualquer texto sem fonte; login, ataques, app 
 ## 11. Questões em aberto
 
 - [x] "Solidão" entra no modelo de tema? (decidir com o Integrante 1)
-- [ ] Como marcar exercícios no `Trecho`, que não tem campo de tipo? (decidir com 4 e 5)
+- [ ] Como a intenção `pedir_exercicio` chega à busca, cujo contrato não recebe intenção? (alinhar com 4 e 5 sem alterar `buscar()`)
 - [ ] Embeddings pré-treinados contam como "modelo do grupo" para o professor? (levar à mentoria)
 - [ ] O PDF recomenda grupos de até 4 e vocês são 5; vale confirmar com o professor.
 - [ ] Data de apresentação e prazo final definidos pela turma?
@@ -129,4 +129,4 @@ Diagnóstico; conteúdo clínico; qualquer texto sem fonte; login, ataques, app 
 ### Decisão T-0.3
 
 - Exercícios são marcados com o prefixo "Exercício:" no título do trecho.
-- O bot oferece exercícios quando a intenção classificada pelo Integrante 4 for `pedir_exercicio`.
+- O bot oferece exercícios quando a intenção classificada pelo Integrante 4 for `pedir_exercicio`. Como `buscar()` não recebe intenção, o fluxo que leva esse pedido à busca precisa ser alinhado com os Integrantes 4 e 5, sem alterar o contrato.
