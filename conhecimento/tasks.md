@@ -23,23 +23,34 @@ Ao terminar: liste o que mudou e como eu testo.
 ## F0 · Alinhamentos (rápidos, destravam o resto)
 
 - [x] **T-0.1 👤** Combinar com o **Integrante 5**: onde fica o conteúdo compartilhado (D2), se o `temas.js` passa a ser gerado, e se o formato de `Trecho` do `CONTRATOS.md` está bom. · *Pronto quando:* decisão anotada no spec (seção 11).
-- [ ] **T-0.2 👤** Combinar com o **Integrante 1**: "solidão" entra no modelo de tema ou só conteúdo; quando chega a base limpa. · *Pronto quando:* decisão anotada.
-- [ ] **T-0.3 👤** Combinar com o **Integrante 4**: como marcar exercícios (D7) e quando o bot os oferece. · *Pronto quando:* decisão anotada.
+- [x] **T-0.2 👤** Combinar com o **Integrante 1**: "solidão" entra no modelo de tema ou só conteúdo; quando chega a base limpa. · *Pronto quando:* decisão anotada.
+- [x] **T-0.3 👤** Combinar com o **Integrante 4**: como marcar exercícios (D7) e quando o bot os oferece. · *Pronto quando:* decisão anotada.
 - [ ] **T-0.4 👤** Perguntar ao professor (mentoria): embeddings pré-treinados valem como modelo do grupo? Grupo de 5? Data de apresentação? · *Pronto quando:* respostas anotadas.
-- [ ] **T-0.5 🤖** Criar a estrutura de pastas do `plan.md` §1 (arquivos vazios com `.gitkeep`) e `requirements.txt` com as dependências novas, versão fixada. · *Pronto quando:* `pip install -r requirements.txt` roda limpo.
+- [x] **T-0.5 🤖** Criar a estrutura de pastas do `plan.md` §1 (arquivos vazios com `.gitkeep`) e `requirements.txt` com as dependências novas, versão fixada. · *Pronto quando:* `pip install -r requirements.txt` roda limpo.
 
 ## F1 · Biblioteca (RF-01, RF-02)
 
-- [ ] **T-1.1 👤** Levantar as **fontes** por tema (CVV, Ministério da Saúde, OMS, SUS): 1 a 3 links por tema, abrindo cada um para conferir que existe e diz o que você precisa. · *Saída:* tabela tema → links. · *Pronto quando:* todos os links abrem.
-- [ ] **T-1.2 🤖+👤** Rascunhar `ansiedade.md` no formato D1 a partir do `temas.js` e das fontes do T-1.1, em palavras próprias, sem diagnóstico. Você confere. · *Pronto quando:* ~4 trechos com `fonte_url` real.
-- [ ] **T-1.3** Repetir para `depressao.md`.
-- [ ] **T-1.4** Repetir para `estresse.md`.
-- [ ] **T-1.5** Repetir para `bipolaridade.md`.
-- [ ] **T-1.6** Repetir para `personalidade.md`.
-- [ ] **T-1.7** Repetir para `solidao.md`.
-- [ ] **T-1.8 🤖** `src/carregar.py`: lê `biblioteca/*.md` (frontmatter + corpo) e devolve `list[Trecho]`; erro claro se faltar `fonte_url`. · *Pronto quando:* teste de D8 "todo trecho tem fonte" passa.
+- [x] **T-1.1 👤** Levantar as **fontes** por tema (CVV, Ministério da Saúde, OMS, SUS): 1 a 3 links por tema, abrindo cada um para conferir que existe e diz o que você precisa. · *Saída:* tabela tema → links. · *Pronto quando:* todos os links abrem.
+
+### Fontes conferidas da biblioteca
+
+| Tema | Links oficiais conferidos |
+|---|---|
+| Ansiedade | [OMS — transtornos de ansiedade](https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders); [Ministério da Saúde — saúde mental](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental) |
+| Depressão | [OMS — transtorno depressivo](https://www.who.int/news-room/fact-sheets/detail/depression); [Ministério da Saúde — saúde mental](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental) |
+| Estresse | [OMS — estresse](https://www.who.int/news-room/questions-and-answers/item/stress); [Ministério da Saúde — saúde mental](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental) |
+| Bipolaridade | [OMS — transtorno bipolar](https://www.who.int/news-room/fact-sheets/detail/bipolar-disorder); [Ministério da Saúde — saúde mental](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental) |
+| Personalidade | [OMS — transtornos mentais](https://www.who.int/news-room/fact-sheets/detail/mental-disorders); [Ministério da Saúde — saúde mental](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental) |
+| Solidão | [CVV](https://cvv.org.br/); [OMS — Comissão sobre Conexão Social](https://www.who.int/groups/commission-on-social-connection) |
+- [x] **T-1.2 🤖+👤** Rascunhar `ansiedade.md` no formato D1 a partir do `temas.js` e das fontes do T-1.1, em palavras próprias, sem diagnóstico. Você confere. · *Pronto quando:* ~4 trechos com `fonte_url` real.
+- [x] **T-1.3** Repetir para `depressao.md`.
+- [x] **T-1.4** Repetir para `estresse.md`.
+- [x] **T-1.5** Repetir para `bipolaridade.md`.
+- [x] **T-1.6** Repetir para `personalidade.md`.
+- [x] **T-1.7** Repetir para `solidao.md`.
+- [x] **T-1.8 🤖** `src/carregar.py`: lê `biblioteca/*.md` (frontmatter + corpo) e devolve `list[Trecho]`; erro claro se faltar `fonte_url`. · *Pronto quando:* teste de D8 "todo trecho tem fonte" passa.
 - [ ] **T-1.9 👤** Pedir a **revisão** de outra pessoa do grupo e preencher `revisado_por`. · *Pronto quando:* todos os trechos revisados.
-- [ ] **T-1.10 🤖** `src/gerar_temas_js.py`: gera `frontend/assets/js/temas.js` a partir da biblioteca, mantendo a estrutura atual. **Só rodar depois do T-0.1.** · *Pronto quando:* o site abre igual ao de hoje, agora com fonte.
+- [x] **T-1.10 🤖** `src/gerar_temas_js.py`: gera `frontend/assets/js/temas.js` a partir da biblioteca, mantendo a estrutura atual. **Só rodar depois do T-0.1.** · *Pronto quando:* o site abre igual ao de hoje, agora com fonte.
 
 ## F2 · Busca e avaliação (RF-03, RF-04)
 
@@ -93,4 +104,5 @@ Em paralelo, quando quiser: T-4.1, T-4.2, T-0.4. Depois: F5 e F6.
 
 | Data | Decisão | Quem |
 |---|---|---|
-| | | |
+| 2026-11-24 | T-0.1: Conteúdo compartilhado em `conhecimento/biblioteca/`; `temas.js` gerado; contrato de `Trecho` e `buscar()` mantidos. | Integrante 3 e Integrante 5 |
+| 2026-11-24 | T-0.2: "Solidão" fica apenas como conteúdo informativo na biblioteca (RF-01) e busca, sem entrar no modelo supervisionado de tema; base limpa chega na Fase 4 (usa `legado/` até lá). | Integrante 3 e Integrante 1 |
