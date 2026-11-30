@@ -89,7 +89,7 @@ Ao terminar: liste o que mudou e como eu testo.
 
 - [ ] **T-6.1 👤** Clonar o repo em **outro computador** e seguir só o README. Anotar tudo que falhou. · *Pronto quando:* roda do zero.
 - [x] **T-6.2 🤖** Varredura de segredos: `.env`, chaves, senhas, arquivos esquecidos. · *Pronto quando:* nada sensível no repo.
-- [ ] **T-6.3 👤** Conferir se o relatório bate com o código e se as análises reproduzem (rodar notebooks do zero).
+- [x] **T-6.3 👤** Conferir se o relatório bate com o código e se as análises reproduzem (rodar notebooks do zero).
 - [ ] **T-6.4 👤** Registrar o que ficou de fora e por quê.
 - [ ] **T-6.5 👤** Enviar ao professor no formato e prazo pedidos.
 
