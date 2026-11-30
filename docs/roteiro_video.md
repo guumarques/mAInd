@@ -29,7 +29,7 @@ Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas)
 2. **Como gravar:** façam uma chamada (Meet ou Teams) com gravação. Quem estiver falando compartilha a tela: os slides na parte deles, o site na prática. Se preferirem, Gustavo e Lucas fazem a prática no mesmo computador, um depois do outro.
 3. **Preparar a tela:**
    - Rodar `python -m servidor` e abrir http://127.0.0.1:8000. A primeira vez demora, porque baixa o modelo da biblioteca.
-   - Abrir o chat numa **janela anônima**, para o aviso inicial aparecer.
+   - Abrir o chat numa **janela anônima**, para o aviso inicial aparecer, no endereço **http://127.0.0.1:8000/chat.html?analise=1**. Sem o `?analise=1`, o painel "Análise do modelo" não aparece: ele é a visão de bastidores.
    - Deixar o painel "Análise do modelo" aberto e o zoom do navegador em 110% a 125%, para ficar legível no vídeo.
 4. **Ensaio:** mandem as mensagens da prática uma vez antes de gravar. A IA escreve textos diferentes a cada vez, mas o tema, a crise e as fontes devem sair iguais aos descritos aqui. Depois do ensaio, cliquem em "Apagar conversa".
 
@@ -67,13 +67,13 @@ Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas)
 
 ### Gustavo · ligar o sistema, conversa, memória e tema (3:00)
 
-**Na tela:** o terminal com `python -m servidor`, depois o chat em janela anônima.
+**Na tela:** o terminal com `python -m servidor`, depois o chat em janela anônima, em `chat.html?analise=1`.
 
 > Para rodar, basta um comando: `python -m servidor`. Ele liga o servidor e o site, e o passo a passo para instalar do zero está no README do repositório. Antes da primeira conversa aparece este aviso: o mAInd é uma IA, não é profissional de saúde nem serviço de emergência, e as mensagens passam pelo Gemini.
 
 **Ação:** clicar em "Entendi". Mostrar o painel "Análise do modelo" à direita.
 
-> Este painel mostra, a cada mensagem, o que cada modelo entendeu e por qual etapa a mensagem passou.
+> Este painel é a visão de bastidores: mostra, a cada mensagem, o que cada modelo entendeu e por qual etapa a mensagem passou. Quem usa o mAInd não vê o painel nem as porcentagens de tema, porque isso soaria como um diagnóstico. Para a pessoa aparecem só a resposta e as fontes.
 
 **Digitar:** `oi, tudo bem?`
 
