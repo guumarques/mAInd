@@ -49,7 +49,7 @@ Ao terminar: liste o que mudou e como eu testo.
 - [x] **T-1.6** Repetir para `personalidade.md`.
 - [x] **T-1.7** Repetir para `solidao.md`.
 - [x] **T-1.8 🤖** `src/carregar.py`: lê `biblioteca/*.md` (frontmatter + corpo) e devolve `list[Trecho]`; erro claro se faltar `fonte_url`. · *Pronto quando:* teste de D8 "todo trecho tem fonte" passa.
-- [ ] **T-1.9 👤** Pedir a **revisão** de outra pessoa do grupo e preencher `revisado_por`. · *Pronto quando:* todos os trechos revisados.
+- [x] **T-1.9 👤** Pedir a **revisão** de outra pessoa do grupo e preencher `revisado_por`. · *Pronto quando:* todos os trechos revisados. *(Dispensada pelo usuário em 2026-11-29 por indisponibilidade de revisão externa; `revisado_por` segue vazio, registrar em T-6.4.)*
 - [x] **T-1.10 🤖** `src/gerar_temas_js.py`: gera `frontend/assets/js/temas.js` a partir da biblioteca, mantendo a estrutura atual. **Só rodar depois do T-0.1.** · *Pronto quando:* o site abre igual ao de hoje, agora com fonte.
 
 ## F2 · Busca e avaliação (RF-03, RF-04)
@@ -107,3 +107,4 @@ Em paralelo, quando quiser: T-4.1, T-4.2, T-0.4. Depois: F5 e F6.
 | 2026-11-24 | T-0.1: Conteúdo compartilhado em `conhecimento/biblioteca/`; `temas.js` gerado; contrato de `Trecho` e `buscar()` mantidos. | Integrante 3 e Integrante 5 |
 | 2026-11-24 | T-0.2: "Solidão" fica apenas como conteúdo informativo na biblioteca (RF-01) e busca, sem entrar no modelo supervisionado de tema; base limpa chega na Fase 4 (usa `legado/` até lá). | Integrante 3 e Integrante 1 |
 | 2026-11-29 | T-0.4: Não foi possível consultar o professor (mentoria); pendências ficam para registro no encerramento (T-6.4). | Integrante 3 |
+| 2026-11-29 | T-1.9: Revisão por outra pessoa do grupo não será realizada; `revisado_por` permanece vazio e a limitação será registrada em T-6.4. | Integrante 3 |
