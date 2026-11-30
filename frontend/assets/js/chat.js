@@ -59,7 +59,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     shell.classList.toggle("panel-off", !on);
     panelBtn.setAttribute("aria-pressed", String(on));
   }
-  setPanel(window.innerWidth >= 1024);
+  // O painel "Análise do modelo" é uma visão de bastidores (para a apresentação e para o grupo):
+  // probabilidades de tema na tela da própria pessoa pareceriam um diagnóstico. Só aparece com
+  // chat.html?analise=1.
+  const ANALISE = new URLSearchParams(location.search).has("analise");
+  if (!ANALISE) {
+    panelBtn.hidden = true;
+    $("panel").hidden = true;
+    setPanel(false);
+  } else {
+    setPanel(window.innerWidth >= 1024);
+  }
   panelBtn.addEventListener("click", () => setPanel(shell.classList.contains("panel-off")));
   $("scrim").addEventListener("click", () => setPanel(false));
 
@@ -147,7 +157,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         bubble.classList.remove("streaming");
         if (r.acao === "crise") el.classList.add("crise");
         el.querySelector(".extra").innerHTML = extras(r);
-        const tag = r.acao === "encaminhar" && r.tema
+        const tag = !ANALISE ? "" : r.acao === "encaminhar" && r.tema
           ? `<span class="tag-tema">${esc(r.tema.nome)} · ${(r.confianca * 100).toFixed(0)}%</span>`
           : r.acao === "pedir_detalhes" ? '<span class="tag-tema">confiança baixa</span>' : "";
         el.querySelector(".meta").innerHTML = `mAInd · ${hora()} ${tag}`;
@@ -158,12 +168,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function extras(r) {
     let html = "";
-    if (r.acao === "encaminhar" && r.tema && MAIND_TEMAS[r.tema.id]) {
-      const t = MAIND_TEMAS[r.tema.id];
-      html += `<a class="route" href="tema.html?t=${encodeURIComponent(r.tema.id)}" target="_blank" rel="noopener">
-          <div class="t"><strong>${esc(t.nome)}</strong><span>${esc(t.resumo)}</span></div>
-          <span class="btn btn-outline">Ler ${I.arrow}</span></a>`;
-    } else if (r.acao === "crise") {
+    // Sem cartão de tema na conversa: mostrar à pessoa o tema que o modelo escolheu soaria como
+    // diagnóstico. O tema só aparece no painel de bastidores (chat.html?analise=1).
+    if (r.acao === "crise") {
       html += `<div class="route crise">
           <div class="t"><span class="caption">Apoio agora · 24h · gratuito</span><div class="num" style="margin-top:6px">CVV 188</div></div>
           <a class="btn btn-lg btn-primary" href="tel:188">${I.phone} Ligar</a></div>`;
