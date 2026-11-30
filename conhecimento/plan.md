@@ -79,6 +79,8 @@ Três níveis, do mais simples ao mais forte, **todos avaliados com o mesmo gaba
 - **Fallback (RNF-03/05):** se o modelo de embeddings não carregar, usar B1.
 - **Risco a medir cedo:** `sentence-transformers` puxa PyTorch (pesado). Se for um problema para a máquina do professor, alternativa: ONNX via `fastembed` ou ficar com TF-IDF por caracteres como plano B. Decida com um teste de instalação limpa (tarefa T-2.5).
 
+- **Decisão T-2.5:** B2 fica disponível como candidato principal, com fallback automático para B1. Em teste de instalação limpa, o ambiente ficou com aproximadamente 1,05 GB, a instalação levou cerca de 932 segundos e o PyTorch detectou CPU, sem GPU. Esse custo é aceitável nesta entrega; B1 continua como plano de execução leve.
+
 ### D5 · Avaliação da busca (RF-04)
 - Gabarito: `perguntas_teste.json`
 

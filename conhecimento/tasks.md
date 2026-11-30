@@ -58,7 +58,7 @@ Ao terminar: liste o que mudou e como eu testo.
 - [ ] **T-2.2 🤖** `src/indice.py` + B1 (TF-IDF/BM25). · *Pronto quando:* `buscar` devolve resultados com B1.
 - [ ] **T-2.3 🤖** `src/avaliar.py`: Recall@3, Recall@1, MRR; aceita qualquer método de busca; imprime tabela. · *Pronto quando:* roda em B0 e B1 e imprime números.
 - [ ] **T-2.4 🤖** B2 (embeddings) com índice salvo em arquivo e carregado uma vez. · *Pronto quando:* avaliação roda em B2.
-- [ ] **T-2.5 👤** Teste de **instalação limpa** (venv novo): quanto pesa, quanto demora, funciona sem GPU? Decidir se B2 fica ou se vira opcional com fallback. · *Pronto quando:* decisão anotada no plan (D4).
+- [x] **T-2.5 👤** Teste de **instalação limpa** (venv novo): quanto pesa, quanto demora, funciona sem GPU? Decidir se B2 fica ou se vira opcional com fallback. · *Pronto quando:* decisão anotada no plan (D4).
 - [ ] **T-2.6 👤** Notebook `02_busca_avaliacao.ipynb`: tabela B0 vs B1 vs B2, efeito do filtro por tema, **análise de erros** (pergunta, veio, era, causa). · *Pronto quando:* responde PN1, PN2 e PN4.
 - [ ] **T-2.7** (opcional) B3 híbrido, se B2 não bater 80%.
 
