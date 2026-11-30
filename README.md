@@ -22,7 +22,7 @@ Abra **http://127.0.0.1:8000**. O mesmo comando liga a API e o site. A documenta
 
 A chave do Gemini (`MAIND_IA_CHAVE`) é gratuita e se cria em https://aistudio.google.com/apikey. Sem ela, o site funciona, mas a IA responde com frases fixas e o tema fica sem tradução. Na primeira vez, o servidor baixa o modelo de embeddings da biblioteca (cerca de 500 MB), o que pode levar alguns minutos.
 
-**Relatório final:** [`docs/relatorio.md`](docs/relatorio.md) · **Roteiro do vídeo:** [`docs/roteiro_video.md`](docs/roteiro_video.md)
+**Relatório final:** [`docs/relatorio.md`](docs/relatorio.md)
 
 Para rodar os testes: `python -m pytest`.
 
