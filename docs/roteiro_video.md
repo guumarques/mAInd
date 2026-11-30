@@ -1,6 +1,6 @@
 # Roteiro do vídeo · mAInd
 
-**Duração:** cerca de 14 minutos. Se o professor der um limite menor, cortem os tempos de cada parte na mesma proporção.
+**Duração:** cerca de 15 minutos. Se o professor der um limite menor, cortem os tempos de cada parte na mesma proporção.
 
 **Estrutura:**
 - **Contexto (slides):** o problema, a proposta e as perguntas.
@@ -12,12 +12,12 @@
 | Quem | Papel | Slides | O que apresenta | Tempo |
 |---|---|---|---|---|
 | Bianca | Slides | 1, 2, 3 e 4 | Capa, problema, motivação e proposta | 2:00 |
-| Bruno | Slides | 5 e 8 | Como funciona; limites e encerramento | 1:45 |
-| Breno | Slides | 6 e 7 (cards "Tema do texto" e "Risco por questionário") | Perguntas e dados; resultados do tema e do risco | 2:15 |
-| Gustavo | Prática + slide | 7 (card "Experimento", o terceiro, à direita) | Ligar o sistema, conversa, intenção, memória e tema; experimento | 4:00 |
+| Bruno | Slides | 5, 6 e 9 | Como funciona; o diferencial; limites e encerramento | 2:30 |
+| Breno | Slides | 7 e 8 (cards "Tema do texto" e "Risco por questionário") | Perguntas e dados; resultados do tema e do risco | 2:15 |
+| Gustavo | Prática + slide | 8 (card "Experimento", o terceiro, à direita) | Ligar o sistema, conversa, intenção, memória e tema; experimento | 4:00 |
 | Lucas | Prática | nenhum | Biblioteca e exercícios, páginas de tema, segurança e crise | 3:00 |
 
-Os slides são: 1 capa · 2 o problema · 3 a motivação · 4 a proposta · 5 como funciona · 6 perguntas e dados · 7 resultados · 8 limites e encerramento. O slide 7 tem três cards: o Breno apresenta os dois primeiros e passa a palavra para o Gustavo, que apresenta o terceiro.
+Os slides são: 1 capa · 2 o problema · 3 a motivação · 4 a proposta · 5 como funciona · 6 o diferencial (por que não só o ChatGPT) · 7 perguntas e dados · 8 resultados · 9 limites e encerramento. O slide 8 tem três cards: o Breno apresenta os dois primeiros e passa a palavra para o Gustavo, que apresenta o terceiro.
 
 Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas) → Breno → Gustavo → Bruno.
 
@@ -35,7 +35,7 @@ Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas)
 
 ---
 
-## Parte 1 · Contexto (slides, cerca de 4 min)
+## Parte 1 · Contexto (slides, cerca de 5 min)
 
 ### Bianca · slides 1 a 4: capa, problema, motivação e proposta (2:00)
 
@@ -53,7 +53,11 @@ Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas)
 >
 > O professor autorizou usar uma IA pronta só para redigir. Quem entende a mensagem são os modelos de machine learning que o grupo treinou e avaliou.
 
-### Breno · slide 6: perguntas e dados (1:00)
+### Bruno · slide 6: o diferencial (0:45)
+
+> Aí vem a pergunta: se o Gemini escreve a resposta, por que não usar só o ChatGPT? A IA sozinha também escreve com carinho. O nosso diferencial não é escrever melhor, é ter controle. Primeiro, a crise não depende da IA: o nosso detector roda antes e responde com um texto fixo, mesmo se a IA estiver fora do ar. Segundo, nada sai sem conferir: a revisão barra diagnóstico, remédio e promessa. Terceiro, as fontes são de verdade, da OMS, do Ministério da Saúde e do CVV, e a IA sozinha pode inventar. E quarto, o bot não chuta: quando o modelo de tema não tem certeza, ele pede mais detalhes. E o experimento que o Gustavo mostra depois compara exatamente isto: o mAInd contra a versão só com a IA.
+
+### Breno · slide 7: perguntas e dados (1:00)
 
 > As perguntas de negócio viraram problemas de machine learning, e cada linha desta tabela é uma delas. A principal: dá para saber o tema do sofrimento a partir do texto livre? Isso é classificação supervisionada. Usamos 4.635 posts do Reddit em cinco temas, depois de limpar os vazios e os duplicados. O rótulo é o fórum onde o post foi publicado, não um diagnóstico.
 >
@@ -125,19 +129,19 @@ Ordem no vídeo: Bianca → Bruno → Breno → **prática** (Gustavo → Lucas)
 
 ## Parte 3 · Resultados (slides, cerca de 3 min)
 
-### Breno · slide 7: cards de tema e de risco (1:15)
+### Breno · slide 8: cards de tema e de risco (1:15)
 
 > No modelo de tema, comparamos uma referência que sempre chuta o tema mais comum, com F1 de 0,07, com Naive Bayes, regressão logística e SVM linear. O SVM foi o melhor, com 0,76. Em 60 frases em português escritas pelo grupo, o F1 é de 0,28 sem tradução e 0,86 com tradução. Com o limiar de 50%, o bot segue com o tema em 78% das frases e acerta 98% delas. Nas outras, pede mais detalhes.
 >
 > Também estudamos se um questionário curto estima o risco, com dados do Kaggle. O Random Forest acertou 100%, e fomos investigar o motivo: na base, cada combinação das notas de depressão e ansiedade tem sempre o mesmo rótulo. O modelo só reproduz uma regra. Foi uma descoberta da análise, e não um modelo milagroso.
 
-### Gustavo · slide 7: card do experimento (1:00)
+### Gustavo · slide 8: card do experimento (1:00)
 
 > Para saber se o nosso machine learning melhora o bot, passamos as mesmas 40 conversas por três versões: só a IA, a IA com o modelo de tema, e a IA com tema e biblioteca. Só com os modelos o bot sabe do que a pessoa está falando: quando segue com um tema, acerta 88% das vezes, e quando não tem certeza, pergunta. Só a versão com biblioteca mostra fontes, em 48 de 99 respostas. O custo foi de até meio segundo a mais por resposta e zero real, no plano gratuito.
 >
 > O experimento também achou um problema: o detector de crise disparava em desabafos comuns, como "acho que vou explodir". Retreinamos o detector, e os alarmes falsos nas conversas caíram de 10 para 2, sem perder nenhuma crise. Na lista de 78 mensagens difíceis, ele encontra todas as crises.
 
-### Bruno · slide 8: limites e encerramento (0:45)
+### Bruno · slide 9: limites e encerramento (0:45)
 
 > O mAInd tem limites. Os temas vêm de fóruns em inglês, e o rótulo é onde o post foi publicado, não um diagnóstico. É um projeto acadêmico, sem validação clínica, e as frases de teste foram escritas pelo próprio grupo. Os próximos passos são dados em português, mais temas e um teste com usuários de verdade.
 >
