@@ -1,6 +1,7 @@
 """Testes da biblioteca de conhecimento."""
 from conhecimento.src.carregar import carregar
 from conhecimento.src.indice import buscar_b1
+from conhecimento.src.avaliar import avaliar, buscar_b0
 
 
 def test_biblioteca_retorna_trechos_com_fontes():
@@ -38,3 +39,10 @@ def test_busca_b1_respeita_k_e_tema():
 def test_busca_b1_funciona_sem_tema_e_consulta_vazia():
     assert buscar_b1("prática para respirar", None, k=3)
     assert buscar_b1("", None, k=2)
+
+
+def test_avaliador_roda_b0_e_b1():
+    for metodo in (buscar_b0, buscar_b1):
+        metricas = avaliar(metodo)
+        assert set(metricas) == {"Recall@1", "Recall@3", "MRR"}
+        assert all(0.0 <= valor <= 1.0 for valor in metricas.values())
