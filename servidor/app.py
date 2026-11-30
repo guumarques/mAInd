@@ -49,6 +49,11 @@ def _sse(evento: str, dados) -> str:
 def criar_app(config: cfg.Config | None = None, partes: SimpleNamespace | None = None) -> FastAPI:
     config = config or cfg.carregar()
     memoria = Memoria(config.banco, guardar=config.guardar_conversas)
+    if config.guardar_conversas and config.reter_dias > 0:
+        # Cuidados éticos (docs/seguranca/etica_privacidade.md): guardar só o necessário.
+        apagadas = memoria.apagar_antigas(config.reter_dias)
+        if apagadas:
+            log.info("%d conversas paradas há mais de %d dias foram apagadas", apagadas, config.reter_dias)
     pipeline = Pipeline(config, memoria, partes)
 
     app = FastAPI(title="mAInd", docs_url="/api/docs", openapi_url="/api/openapi.json")

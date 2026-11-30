@@ -26,6 +26,10 @@ def _primeira_frase(texto: str) -> str:
     return texto
 
 
+def _maiuscula(texto: str) -> str:
+    return texto[:1].upper() + texto[1:]
+
+
 def _linhas(texto: str) -> list[str]:
     return [
         linha.lstrip("- ").strip()
@@ -43,7 +47,7 @@ def gerar() -> str:
         por_titulo = {trecho.titulo: trecho for trecho in partes}
 
         o_que = next(
-            (t for t in partes if "O que é" in t.titulo),
+            (t for t in partes if t.titulo.startswith(("O que é", "O que são"))),
             None,
         )
         sinais = next(
@@ -68,17 +72,26 @@ def gerar() -> str:
             "glow": glow,
             "resumo": _primeira_frase(o_que.texto) if o_que else "",
             "oQueE": o_que.texto if o_que else "",
-            "sinais": {"Informações gerais": itens_sinais},
-            "ajuda": [["Cuidado e apoio", item] for item in itens_ajuda],
+            "sinais": {"Sinais comuns": itens_sinais},
+            "ajuda": itens_ajuda,
             "quandoBuscar": quando.texto if quando else "",
             "fontes": fontes,
         }
 
+    exercicios = [
+        {"titulo": _maiuscula(trecho.titulo.removeprefix("Exercício:").strip()),
+         "passos": _linhas(trecho.texto), "fonte": trecho.fonte_url}
+        for trecho in trechos if trecho.tema is None and trecho.titulo.startswith("Exercício:")
+    ]
+
     temas_json = json.dumps(estrutura, ensure_ascii=False, indent=2)
+    exercicios_json = json.dumps(exercicios, ensure_ascii=False, indent=2)
     ordem = json.dumps(list(TEMAS), ensure_ascii=False)
     return (
         "/* Conteúdo gerado a partir de conhecimento/biblioteca/. */\n"
         f"window.MAIND_TEMAS = {temas_json};\n\n"
+        "/* Exercícios guiados (conhecimento/biblioteca/exercicios.md) */\n"
+        f"window.MAIND_EXERCICIOS = {exercicios_json};\n\n"
         "/* Ordem de exibição na página inicial */\n"
         f"window.MAIND_TEMAS_ORDEM = {ordem};\n"
     )

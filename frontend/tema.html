@@ -27,6 +27,12 @@
     .sinais ul { margin: var(--s-sm) 0 0; padding: 0; list-style: none; }
     .sinais li { position: relative; padding: 6px 0 6px 18px; font-size: 14px; border-top: 1px solid var(--hairline); }
     .sinais li:first-child { border-top: 0; }
+    .sinais .card:only-child { grid-column: 1 / -1; }
+    .sinais ol { margin: var(--s-sm) 0 0; padding-left: 20px; font-size: 14px; }
+    .sinais ol li { padding: 4px 0 4px 2px; }
+    .sinais ol li::before { content: none; }
+    .fontes-tema { margin: var(--s-sm) 0 0; padding-left: 18px; font-size: 14px; }
+    .fontes-tema a { color: var(--muted); overflow-wrap: anywhere; }
     .sinais li::before { content: ""; position: absolute; left: 0; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
     .ajuda { display: flex; flex-direction: column; gap: var(--s-sm); }
     .ajuda .card { padding: var(--s-lg) var(--s-xl); display: grid; grid-template-columns: 32px 1fr; gap: var(--s-md); }
@@ -61,9 +67,17 @@
         `<a class="btn btn-outline-2" href="tema.html?t=${k}"${k === id ? ' aria-current="page"' : ""}>${MAIND_TEMAS[k].nome}</a>`).join("");
       const sinais = Object.entries(t.sinais).map(([grupo, itens]) => `
         <div class="card"><h3 class="t-sm-strong">${grupo}</h3><ul>${itens.map((s) => `<li>${s}</li>`).join("")}</ul></div>`).join("");
-      const ajuda = t.ajuda.map(([titulo, txt], k) => `
+      const ajuda = t.ajuda.map((item, k) => {
+        const [titulo, txt] = Array.isArray(item) ? item : ["", item];
+        return `
         <div class="card"><span class="mono">${String(k + 1).padStart(2, "0")}</span>
-          <div><h3 class="t-sm">${titulo}</h3><p>${txt}</p></div></div>`).join("");
+          <div>${titulo ? `<h3 class="t-sm">${titulo}</h3>` : ""}<p>${txt}</p></div></div>`;
+      }).join("");
+      const exercicios = (window.MAIND_EXERCICIOS || []).map((e) => `
+        <div class="card"><h3 class="t-sm-strong">${e.titulo}</h3><ol>${e.passos.map((p) => `<li>${p}</li>`).join("")}</ol></div>`).join("");
+      const dominio = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch { return u; } };
+      const fontes = [...new Set([...(t.fontes || []), ...(window.MAIND_EXERCICIOS || []).map((e) => e.fonte)])]
+        .map((u) => `<li><a href="${u}" target="_blank" rel="noopener">${dominio(u)}</a></li>`).join("");
 
       document.getElementById("tema-root").innerHTML = `
         <section class="tema-hero">
@@ -82,6 +96,8 @@
               <section class="reveal"><span class="caption">Sinais comuns</span><h2 class="t-md" style="margin-top:8px">O que costuma aparecer</h2><div class="sinais">${sinais}</div></section>
               <section class="reveal"><span class="caption">O que ajuda</span><h2 class="t-md" style="margin-top:8px">Caminhos possíveis</h2><div class="ajuda">${ajuda}</div></section>
               <section class="reveal"><span class="caption">Quando buscar ajuda</span><h2 class="t-md" style="margin-top:8px">Você não precisa passar por isso sozinho</h2><p class="b-xl">${t.quandoBuscar}</p></section>
+              ${exercicios ? `<section class="reveal"><span class="caption">Para tentar agora</span><h2 class="t-md" style="margin-top:8px">Exercícios guiados</h2><div class="sinais">${exercicios}</div></section>` : ""}
+              ${fontes ? `<section class="reveal"><span class="caption">Fontes</span><ul class="fontes-tema">${fontes}</ul></section>` : ""}
               <p class="disclaimer">Este conteúdo tem caráter informativo e não substitui a avaliação de um profissional de saúde. O mAInd não faz diagnósticos.</p>
             </div>
             <aside class="side">

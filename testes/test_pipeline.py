@@ -90,6 +90,18 @@ def test_pedido_de_exercicio_busca_conteudo(pipeline, falsas):
     assert "conhecimento" in falsas.chamadas
 
 
+def test_pedido_de_exercicio_busca_na_biblioteca_inteira(pipeline, falsas):
+    # Os exercícios guiados não têm tema: filtrar pelo tema escondia todos eles.
+    falsas.intencao_id = "pedir_exercicio"
+    pipeline.responder("me ensina um exercício de respiração?")
+    assert falsas.tema_busca is None
+
+
+def test_encaminhar_filtra_a_busca_pelo_tema(pipeline, falsas):
+    pipeline.responder("ando muito ansioso com tudo")
+    assert falsas.tema_busca is not None
+
+
 # ---------------------------------------------------------------- falha da IA
 def test_ia_falha_antes_de_escrever_usa_reserva(pipeline, falsas):
     falsas.ia_falha_apos = 0

@@ -1,7 +1,7 @@
 """Formatos que cada parte do mAInd recebe e devolve.
 
-Cada parte fica em `servidor/partes/<parte>.py` e respeita estes formatos. Enquanto a
-versão real não chega, cada arquivo tem uma versão provisória que finge funcionar.
+Cada parte fica em `servidor/partes/<parte>.py` e respeita estes formatos. Cada uma começou
+com uma versão provisória e foi trocada pela real sem mudar o formato.
 A explicação completa está em `CONTRATOS.md`, na raiz do repositório.
 """
 from __future__ import annotations

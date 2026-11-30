@@ -1,8 +1,8 @@
 # Contratos das partes
 
-Cada parte do mAInd é um arquivo em `servidor/partes/`. Hoje todos têm uma **versão provisória** que finge funcionar, para o chat já rodar de ponta a ponta. A versão real substitui o conteúdo do arquivo **mantendo o nome da função, os parâmetros e o formato de retorno** descritos aqui. Os formatos estão definidos em código em `servidor/contratos.py`.
+Cada parte do mAInd é um arquivo em `servidor/partes/`. Durante o desenvolvimento, cada parte começou com uma **versão provisória** que fingia funcionar, para o chat já rodar de ponta a ponta. Hoje todas são reais: cada versão real substituiu o conteúdo do arquivo **mantendo o nome da função, os parâmetros e o formato de retorno** descritos aqui. Os formatos estão definidos em código em `servidor/contratos.py`.
 
-Na versão real, `PROVISORIO` passa a `False` e `DESCRICAO` descreve o modelo (ela aparece no painel "Análise do modelo" do site). Modelos treinados, dados e notebooks ficam fora de `servidor/` (ex.: `modelos/tema/`, `notebooks/`); o arquivo em `servidor/partes/` só carrega o modelo e responde.
+Na versão real, `PROVISORIO` passa a `False` e `DESCRICAO` descreve o modelo (ela aparece no painel "Análise do modelo" do site). Modelos treinados, dados e notebooks ficam fora de `servidor/` (ex.: `modelos/tema/`, `conhecimento/notebooks/`); o arquivo em `servidor/partes/` só carrega o modelo e responde.
 
 O servidor e o site dependem destes formatos: mudar um contrato exige mudar os dois lados juntos.
 

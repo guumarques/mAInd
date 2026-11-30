@@ -20,6 +20,10 @@ python -m servidor
 
 Abra **http://127.0.0.1:8000**. O mesmo comando liga a API e o site. A documentação das rotas fica em http://127.0.0.1:8000/api/docs.
 
+A chave do Gemini (`MAIND_IA_CHAVE`) é gratuita e se cria em https://aistudio.google.com/apikey. Sem ela, o site funciona, mas a IA responde com frases fixas e o tema fica sem tradução. Na primeira vez, o servidor baixa o modelo de embeddings da biblioteca (cerca de 500 MB), o que pode levar alguns minutos.
+
+**Relatório final:** [`docs/relatorio.md`](docs/relatorio.md).
+
 Para rodar os testes: `python -m pytest`.
 
 ## Como funciona
@@ -32,7 +36,7 @@ Cada mensagem passa por 5 etapas, nesta ordem:
              fixa na hora                         biblioteca                         antes de aparecer
 ```
 
-Cada etapa é uma parte separada, num arquivo em `servidor/partes/`. Enquanto a versão real não chega, cada parte tem uma versão provisória, e o site avisa quais ainda são provisórias. O que cada parte recebe e devolve está em [`CONTRATOS.md`](CONTRATOS.md).
+Cada etapa é uma parte separada, num arquivo em `servidor/partes/`. Durante o desenvolvimento, cada parte começou com uma versão provisória, trocada depois pela real; o site avisa se alguma ainda for provisória. O que cada parte recebe e devolve está em [`CONTRATOS.md`](CONTRATOS.md).
 
 ## Pastas
 
@@ -48,7 +52,9 @@ modelos/tema/        modelo de tema (posts do Reddit + tradução)              
 modelos/intencao/    modelo de intenção (frases em português)                  · python -m modelos.intencao.treinar
 modelos/seguranca/   detector de crise: frases de treino, treino e resultados  · python -m modelos.seguranca.treinar
 modelos/ia/          personalidade, instruções e escolha da IA (Gemini)
+conhecimento/        biblioteca de textos com fonte, busca e agrupamento        · python -m conhecimento.src.avaliar
 ml/risco/            estudo de risco por questionário (Kaggle)                 · ver ml/risco/README.md
+docs/relatorio.md    relatório final
 docs/seguranca/      protocolo de crise e cuidados éticos e de privacidade
 frontend/            o site (HTML/CSS/JS puros)                                  · ver frontend/README.md
 experimento/         experimento comparativo das 3 versões                       · ver experimento/README.md
@@ -57,7 +63,7 @@ dados/               banco de conversas local (não vai para o GitHub)
 legado/              bot antigo (questionário de 24 perguntas), guardado para a comparação
 ```
 
-O treino dos modelos (notebooks, dados, modelos salvos) fica fora de `servidor/`, por exemplo em `modelos/<parte>/` e `notebooks/`. O arquivo em `servidor/partes/` só carrega o modelo e responde.
+O treino dos modelos (notebooks, dados, modelos salvos) fica fora de `servidor/`, por exemplo em `modelos/<parte>/` e `conhecimento/notebooks/`. Para abrir os notebooks: `pip install jupyter matplotlib`. O arquivo em `servidor/partes/` só carrega o modelo e responde.
 
 ## Configuração
 
@@ -69,8 +75,9 @@ Tudo pelo arquivo `.env` (modelo em [`.env.example`](.env.example)). O `.env` gu
 | `MAIND_PARTE_<NOME>` | liga ou desliga uma parte específica (`1`/`0`) |
 | `MAIND_LIMIAR` | confiança mínima para o bot seguir com o tema |
 | `MAIND_GUARDAR_CONVERSAS` | `0` para não gravar nada em disco |
+| `MAIND_RETER_DIAS` | conversas paradas há mais dias que isso são apagadas ao ligar (padrão 30) |
 | `MAIND_IA_CHAVE` | chave da IA que escreve as respostas |
 
 ## Privacidade
 
-As conversas ficam só no computador onde o servidor roda (`dados/conversas.db`), e o botão "Apagar conversa" do chat as remove. Com `MAIND_GUARDAR_CONVERSAS=0`, nada é gravado.
+As conversas ficam só no computador onde o servidor roda (`dados/conversas.db`), o botão "Apagar conversa" do chat as remove e as paradas há mais de 30 dias são apagadas sozinhas quando o servidor liga. As mensagens passam pelo Gemini (Google) para a resposta ser escrita; no plano gratuito, o Google pode usá-las, e o site avisa isso antes da primeira conversa. Com `MAIND_GUARDAR_CONVERSAS=0`, nada é gravado.

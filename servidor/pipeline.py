@@ -152,7 +152,11 @@ class Pipeline:
         # ---------------- 3. conhecimento
         trechos: list[Trecho] = []
         if analise["acao"] == "encaminhar" or (intencao and intencao.intencao in {"pedir_informacao", "pedir_exercicio"}):
-            trechos = self._conhecimento(texto, tema.tema if tema else None, etapas)
+            # O filtro por tema só vale quando o bot confia no tema. Pedido de exercício busca na
+            # biblioteca inteira: os exercícios guiados não pertencem a nenhum tema.
+            pede_exercicio = intencao is not None and intencao.intencao == "pedir_exercicio"
+            tema_busca = tema.tema if tema and analise["acao"] == "encaminhar" and not pede_exercicio else None
+            trechos = self._conhecimento(texto, tema_busca, etapas)
         else:
             etapas.registrar("conhecimento", "Conhecimento", p.conhecimento,
                              "desligada" if not c.ligada("conhecimento") else "pulada",
