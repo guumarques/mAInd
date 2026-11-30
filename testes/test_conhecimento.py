@@ -1,7 +1,10 @@
 """Testes da biblioteca de conhecimento."""
+import time
+
+from conhecimento.src.avaliar import avaliar, buscar_b0
 from conhecimento.src.carregar import carregar
 from conhecimento.src.indice import buscar_b1, buscar_b2
-from conhecimento.src.avaliar import avaliar, buscar_b0
+from servidor.partes import conhecimento
 
 
 def test_biblioteca_retorna_trechos_com_fontes():
@@ -53,3 +56,32 @@ def test_busca_b2_tem_fallback_para_b1():
 
     assert len(trechos) <= 2
     assert all(trecho.tema == "ansiedade" for trecho in trechos)
+
+
+def test_servidor_conhecimento_integrado():
+    assert conhecimento.PROVISORIO is False
+    assert isinstance(conhecimento.DESCRICAO, str)
+    assert conhecimento.DESCRICAO.strip()
+
+
+def test_servidor_buscar_respeita_contrato_e_tema():
+    trechos = conhecimento.buscar("meu coração dispara do nada", "ansiedade", k=3)
+
+    assert 1 <= len(trechos) <= 3
+    assert all(trecho.titulo and trecho.texto and trecho.fonte_url for trecho in trechos)
+    assert all(trecho.tema == "ansiedade" for trecho in trechos)
+
+
+def test_servidor_buscar_sem_tema_e_consulta_vazia():
+    assert conhecimento.buscar("prática para respirar", None, k=3)
+    assert len(conhecimento.buscar("", None, k=2)) <= 2
+    assert conhecimento.buscar("ansiedade", "ansiedade", k=0) == []
+
+
+def test_servidor_buscar_latencia_menor_que_1s():
+    inicio = time.perf_counter()
+    trechos = conhecimento.buscar("estou muito preocupado e sem ar", "ansiedade", k=3)
+    duracao_s = time.perf_counter() - inicio
+
+    assert trechos
+    assert duracao_s < 1.0
