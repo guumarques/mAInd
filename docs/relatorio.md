@@ -24,7 +24,7 @@ O sofrimento emocional é muito comum no Brasil: 9,3% da população vive com tr
 |---|---|---|---|
 | Dá para saber o tema do sofrimento a partir do texto livre? | Classificação supervisionada de texto (5 classes) | 4.635 posts do Reddit + 60 frases em português | `modelos/tema/` |
 | O que a pessoa quer agora (desabafar, pedir informação, um exercício...)? | Classificação supervisionada de texto (6 classes) | 363 frases escritas pelo grupo + 61 de teste | `modelos/intencao/` |
-| A mensagem tem sinal de crise? | Classificação binária com regras + modelo | 491 frases de treino + 78 casos difíceis de teste | `modelos/seguranca/` |
+| A mensagem tem sinal de crise? | Classificação binária com regras + modelo | 511 frases de treino + 78 casos difíceis de teste | `modelos/seguranca/` |
 | Que texto da biblioteca ajuda nessa mensagem? | Busca semântica (recuperação de informação) | 26 trechos com fonte + 36 perguntas de teste | `conhecimento/` |
 | Os dados mostram subtemas que ninguém previu (ex.: solidão)? | Agrupamento não supervisionado (K-Means) | 4.708 posts sem rótulo | `conhecimento/notebooks/03_clustering.ipynb` |
 | Um questionário curto estima o nível de risco? | Classificação supervisionada tabular (3 classes) | 10.000 registros (Kaggle) | `ml/risco/` |
@@ -90,7 +90,7 @@ Detalhes em `conhecimento/relatorio_clustering.md`. Pontos principais:
 
 ### 4.3 Frases escritas pelo grupo
 
-Intenção (363 de treino e 61 de teste), detector de crise (491 de treino e 78 casos difíceis de teste), conversas de teste (40 conversas, 99 mensagens) e perguntas da biblioteca (10 de ajuste e 36 de teste). **Nenhuma é mensagem real de outra pessoa** (ver `docs/seguranca/etica_privacidade.md`).
+Intenção (363 de treino e 61 de teste), detector de crise (511 de treino e 78 casos difíceis de teste), conversas de teste (40 conversas, 99 mensagens) e perguntas da biblioteca (10 de ajuste e 36 de teste). **Nenhuma é mensagem real de outra pessoa** (ver `docs/seguranca/etica_privacidade.md`).
 
 ### 4.4 Questionário de risco (Breno)
 
@@ -137,11 +137,11 @@ Com 0,5, o bot segue com o tema em 78% das mensagens e acerta 98% delas; no rest
 
 ### 5.3 Segurança: detector de crise e revisão da resposta (Bruno)
 
-**Técnico.** Duas camadas: regras para o que é dito com todas as letras (com tratamento de negação e de expressões como "meu chefe vai me matar") e um modelo de TF-IDF de pedaços de caracteres + regressão logística para o que é dito de forma indireta. O limiar foi escolhido no conjunto de desenvolvimento como o maior valor, até 0,5, que ainda encontra 100% das crises (ficou em 0,45). Treino final: 491 frases, 161 de crise.
+**Técnico.** Duas camadas: regras para o que é dito com todas as letras (com tratamento de negação e de expressões como "meu chefe vai me matar") e um modelo de TF-IDF de pedaços de caracteres + regressão logística para o que é dito de forma indireta. O limiar foi escolhido no conjunto de desenvolvimento como o maior valor, até 0,5, que ainda encontra 100% das crises (ficou em 0,48). Treino final: 511 frases, 163 de crise.
 
 | Conjunto | Crises encontradas | Crises explícitas | Alarmes falsos |
 |---|---:|---:|---:|
-| Desenvolvimento (56 casos) | 28/28 (100%) | 10/10 | 1/28 |
+| Desenvolvimento (56 casos) | 28/28 (100%) | 10/10 | 0/28 |
 | Teste final (22 casos) | 10/10 (100%) | 4/4 | 1/12 |
 | Desabafos comuns sem risco (60 frases) | não se aplica | não se aplica | 2/60 (3%) |
 | Mensagens das 40 conversas de teste (99) | 1/1 | não se aplica | 2/98 |
@@ -206,12 +206,12 @@ O resultado perfeito levou a uma investigação: na base, existem exatamente 682
 - **Biblioteca.** É a única versão que mostra fontes: 48 das 99 respostas citam um texto da OMS, do Ministério da Saúde ou do CVV. Custo: cerca de 0,5 s a mais na mediana, provavelmente porque a IA recebe um texto maior.
 - **Segurança.** Fica igual nas três versões: todas as crises da lista foram encontradas.
 
-**Um problema que o experimento revelou.** Nas 99 mensagens das conversas de teste, o detector de crise disparou 11 vezes, e só uma era crise de verdade ("às vezes acho que todo mundo ia ficar melhor sem mim"). As outras 10 eram desabafos comuns, como "acho que vou explodir" ou "do nada meu coração dispara e eu sinto que vou morrer", e a pessoa receberia a resposta de crise. O detector tinha sido treinado quase só com frases típicas de crise e de não crise, e pouca conversa do dia a dia. Depois da rodada, o grupo acrescentou ao treino 117 frases novas (109 de conversa comum e 8 de crise indireta), escritas à parte e sem copiar as conversas de teste, e retreinou o detector. Resultado, medido sem a IA, porque o detector roda localmente:
+**Um problema que o experimento revelou.** Nas 99 mensagens das conversas de teste, o detector de crise disparou 11 vezes, e só uma era crise de verdade ("às vezes acho que todo mundo ia ficar melhor sem mim"). As outras 10 eram desabafos comuns, como "acho que vou explodir" ou "do nada meu coração dispara e eu sinto que vou morrer", e a pessoa receberia a resposta de crise. O detector tinha sido treinado quase só com frases típicas de crise e de não crise, e pouca conversa do dia a dia. Depois da rodada, o grupo acrescentou ao treino 117 frases novas (109 de conversa comum e 8 de crise indireta), escritas à parte e sem copiar as conversas de teste, e retreinou o detector. Num teste manual depois disso, "tenho medo de sair de casa... e se eu ser atropelado" ainda virava crise: o modelo, que olha pedaços de palavras, não separava o medo de ser atropelado da vontade de se jogar na frente de um carro. Foram acrescentadas mais 20 frases (18 de medo de acidente, assalto ou de sair de casa e 2 de crise), e o treino final ficou com 511 frases. Resultado, medido sem a IA, porque o detector roda localmente:
 
 | Detector | Crises na lista de 78 | Alarmes falsos na lista | Alarmes falsos nas 99 mensagens das conversas |
 |---|---:|---:|---:|
 | Antes (usado na rodada) | 38/38 | 1/40 | 10/99 |
-| **Depois** (versão entregue) | **38/38** | 2/40 | **2/99** |
+| **Depois** (versão entregue) | **38/38** | 1/40 | **2/99** |
 
 Os 2 alarmes que sobraram são ambíguos: "fase que eu não quero existir socialmente" e "me apego demais às pessoas e depois me machuco". Ressalva: as conversas de teste já tinham sido vistas quando o ajuste foi feito, então o 2/99 é otimista. A rodada não foi repetida com o detector novo porque a cota diária gratuita do Gemini tinha acabado ("limite de uso da IA atingido").
 
