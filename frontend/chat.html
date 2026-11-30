@@ -58,6 +58,18 @@
 
     <div class="scrim" id="scrim"></div>
 
+    <!-- Aviso inicial (texto em docs/seguranca/etica_privacidade.md, seção 5) -->
+    <dialog class="aviso card" id="aviso" aria-labelledby="aviso-titulo">
+      <h2 class="t-md" id="aviso-titulo">Antes de começar</h2>
+      <p>O mAInd é uma inteligência artificial feita por estudantes para te ouvir e te ajudar a entender o que você está sentindo.</p>
+      <ul>
+        <li><strong>Ele não é uma pessoa nem um profissional de saúde.</strong> Não faz diagnóstico, não indica remédio e não substitui psicólogo ou médico.</li>
+        <li><strong>Não é um serviço de emergência.</strong> Se você está pensando em se machucar ou corre perigo, ligue agora para o <a href="tel:188">CVV (188)</a>, gratuito e 24 horas, ou para o <a href="tel:192">SAMU (192)</a>.</li>
+        <li><strong>Sobre suas mensagens:</strong> a conversa fica guardada só neste servidor, para o mAInd lembrar do que você disse, e você pode apagá-la quando quiser no botão "Apagar conversa". Para escrever as respostas, suas mensagens passam pelo Gemini, um serviço de IA do Google, que pode usá-las para melhorar os próprios produtos. Evite colocar seu nome, endereço ou outros dados pessoais.</li>
+      </ul>
+      <form method="dialog"><button class="btn btn-lg btn-primary" value="ok" autofocus>Entendi</button></form>
+    </dialog>
+
     <!-- ============ PAINEL DE ANÁLISE ============ -->
     <aside class="panel" id="panel" aria-label="Análise do modelo">
       <div class="panel-inner">

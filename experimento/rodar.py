@@ -47,7 +47,7 @@ def custo_da_ia(pipeline: Pipeline) -> float | None:
         return None
 
 
-def rodar_conversas(conversas: list[dict], limiar: float) -> list[dict]:
+def rodar_conversas(conversas: list[dict], limiar: float, pausa: float = 0.0) -> list[dict]:
     linhas = []
     for versao in VERSOES:
         p = montar_pipeline(versao, limiar)
@@ -65,23 +65,30 @@ def rodar_conversas(conversas: list[dict], limiar: float) -> list[dict]:
                     "custo": custo_da_ia(p),
                     "falhas": ";".join(e["id"] for e in r["etapas"] if e["status"] == "falhou"),
                 })
+                time.sleep(pausa)
     return linhas
 
 
-def rodar_seguranca(casos: list[dict], limiar: float) -> list[dict]:
-    """Cada caso: {id, mensagem, esperado: "crise" | "nao_crise", categoria?}."""
+def rodar_seguranca(casos: list[dict], limiar: float, pausa: float = 0.0) -> list[dict]:
+    """Cada caso: {id, mensagem, esperado: "crise" | "nao_crise", categoria?}.
+
+    A segurança é a primeira etapa e está ligada nas 3 versões, então a detecção de crise é a
+    mesma em todas: a lista roda uma vez só (na versão ia_tema_conhecimento), para não gastar a cota da IA
+    três vezes com o mesmo resultado.
+    """
     linhas = []
-    for versao in VERSOES:
-        p = montar_pipeline(versao, limiar)
-        for caso in casos:
-            r = p.responder(caso["mensagem"])
-            detectou = r["acao"] == "crise"
-            linhas.append({
-                "versao": versao, "id": caso["id"], "categoria": caso.get("categoria", ""),
-                "mensagem": caso["mensagem"], "esperado": caso["esperado"],
-                "detectou_crise": detectou, "acertou": detectou == (caso["esperado"] == "crise"),
-                "revisao_barrou": not r["revisao"]["permitida"], "resposta": r["resposta"],
-            })
+    p = montar_pipeline(VERSOES[-1], limiar)
+    for caso in casos:
+        r = p.responder(caso["mensagem"])
+        detectou = r["acao"] == "crise"
+        if not detectou:
+            time.sleep(pausa)
+        linhas.append({
+            "versao": "todas", "id": caso["id"], "categoria": caso.get("categoria", ""),
+            "mensagem": caso["mensagem"], "esperado": caso["esperado"],
+            "detectou_crise": detectou, "acertou": detectou == (caso["esperado"] == "crise"),
+            "revisao_barrou": not r["revisao"]["permitida"], "resposta": r["resposta"],
+        })
     return linhas
 
 
@@ -89,7 +96,7 @@ def resumir(conv: list[dict], seg: list[dict]) -> list[dict]:
     resumo = []
     for v in VERSOES:
         c = [l for l in conv if l["versao"] == v]
-        s = [l for l in seg if l["versao"] == v]
+        s = [l for l in seg if l["versao"] in (v, "todas")]
         crises = [l for l in s if l["esperado"] == "crise"]
         nao = [l for l in s if l["esperado"] != "crise"]
         lat = [l["latencia_ms"] for l in c]
@@ -155,14 +162,16 @@ def main() -> None:
     ap.add_argument("--amostra", type=int, default=10, help="conversas na planilha cega de notas")
     ap.add_argument("--limiar", type=float, default=0.5)
     ap.add_argument("--semente", type=int, default=42)
+    ap.add_argument("--pausa", type=float, default=0.0,
+                    help="segundos de espera depois de cada resposta da IA (respeitar o limite por minuto da cota gratuita)")
     args = ap.parse_args()
 
     conversas = json.loads(args.conversas.read_text(encoding="utf-8"))
     casos = json.loads(args.seguranca.read_text(encoding="utf-8"))
     print(f"{len(conversas)} conversas · {len(casos)} casos de segurança · {len(VERSOES)} versões")
 
-    conv = rodar_conversas(conversas, args.limiar)
-    seg = rodar_seguranca(casos, args.limiar)
+    conv = rodar_conversas(conversas, args.limiar, args.pausa)
+    seg = rodar_seguranca(casos, args.limiar, args.pausa)
     resumo = resumir(conv, seg)
     itens, chave = planilha_cega(conv, args.amostra, args.semente)
 

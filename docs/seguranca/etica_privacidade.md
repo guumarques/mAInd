@@ -18,11 +18,11 @@ Quem conversa com o mAInd pode estar fragilizado e conta coisas muito pessoais. 
 | **Onde** | Só no computador onde o servidor roda (`dados/conversas.db`). Nada vai para outro servidor do grupo. |
 | **O que** | O texto das mensagens, a ação (crise, encaminhar...) e o tema. Sem nome, e-mail, IP ou qualquer dado de identificação. |
 | **Por quê** | Para o bot lembrar o que já foi dito na mesma conversa. Sem isso, cada resposta ignora as anteriores. |
-| **Por quanto tempo** | Até a pessoa apagar. **Recomendação ao Integrante 5:** apagar sozinho as conversas paradas há mais de 30 dias, chamando `Memoria.apagar_antigas(30)` (já existe, mas ainda não é chamado) quando o servidor liga. |
+| **Por quanto tempo** | Até a pessoa apagar, ou no máximo 30 dias parada: quando o servidor liga, as conversas sem atividade há mais de 30 dias são apagadas sozinhas (`MAIND_RETER_DIAS` no `.env`). |
 | **Desligar** | `MAIND_GUARDAR_CONVERSAS=0` no `.env`: nada é gravado em disco, e a memória dura só enquanto o servidor está ligado. |
 | **Logs** | O servidor não deve escrever o texto das mensagens nos logs. |
 
-**A IA que escreve as respostas é de outra empresa.** As mensagens passam por ela para a resposta ser escrita. O Integrante 4 confere e registra se o provedor guarda ou usa esses dados para treino e, se der, desliga essa opção. Isso precisa aparecer no aviso inicial.
+**A IA que escreve as respostas é de outra empresa.** As mensagens passam pelo Gemini (Google) para a resposta ser escrita e, no modelo de tema, para a tradução. O grupo usa o plano gratuito, em que o Google pode usar o que é enviado para melhorar os próprios produtos, e essa opção não pode ser desligada. Por isso o aviso inicial diz isso com todas as letras e pede para a pessoa não colocar dados pessoais. Num uso real, seria preciso o plano pago, em que os dados não são usados para treino.
 
 ## 3. Como o usuário apaga a conversa
 
@@ -46,7 +46,7 @@ Aparece antes da primeira conversa. A pessoa precisa clicar em "Entendi" para co
 >
 > - **Ele não é uma pessoa nem um profissional de saúde.** Não faz diagnóstico, não indica remédio e não substitui psicólogo ou médico.
 > - **Não é um serviço de emergência.** Se você está pensando em se machucar ou corre perigo, ligue agora para o **CVV (188)**, gratuito e 24 horas, ou para o **SAMU (192)**.
-> - **Sobre suas mensagens:** a conversa fica guardada só neste servidor, para o mAInd lembrar do que você disse, e você pode apagá-la quando quiser no botão "Apagar conversa". Para escrever as respostas, suas mensagens passam por um serviço de IA de outra empresa. Evite colocar seu nome, endereço ou outros dados pessoais.
+> - **Sobre suas mensagens:** a conversa fica guardada só neste servidor, para o mAInd lembrar do que você disse, e você pode apagá-la quando quiser no botão "Apagar conversa". Para escrever as respostas, suas mensagens passam pelo Gemini, um serviço de IA do Google, que pode usá-las para melhorar os próprios produtos. Evite colocar seu nome, endereço ou outros dados pessoais.
 >
 > [Entendi]
 

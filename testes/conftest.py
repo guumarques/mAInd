@@ -62,6 +62,7 @@ class Falsas:
             @staticmethod
             def buscar(consulta, tema, k=3):
                 f.chamadas.append("conhecimento")
+                f.tema_busca = tema
                 return [Trecho("Ansiedade", "texto", "https://exemplo.org", "ansiedade")]
 
         class ia:

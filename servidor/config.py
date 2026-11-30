@@ -37,6 +37,7 @@ class Config:
     limiar_confianca: float = 0.5
     banco: Path = RAIZ / "dados" / "conversas.db"
     guardar_conversas: bool = True
+    reter_dias: int = 30               # conversas paradas há mais tempo são apagadas ao ligar (0 = nunca)
     historico_max: int = 20            # quantas mensagens anteriores vão para as partes e para a IA
     timeout_ia_s: float = 20.0
     porta: int = 8000
@@ -62,6 +63,7 @@ def carregar() -> Config:
         limiar_confianca=float(os.getenv("MAIND_LIMIAR", "0.5")),
         banco=Path(banco) if banco else RAIZ / "dados" / "conversas.db",
         guardar_conversas=_bool("MAIND_GUARDAR_CONVERSAS", True),
+        reter_dias=int(os.getenv("MAIND_RETER_DIAS", "30")),
         historico_max=int(os.getenv("MAIND_HISTORICO_MAX", "20")),
         timeout_ia_s=float(os.getenv("MAIND_TIMEOUT_IA_S", "20")),
         porta=int(os.getenv("MAIND_PORTA", "8000")),

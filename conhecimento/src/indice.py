@@ -72,6 +72,7 @@ def _carregar_b2():
 
 def buscar_b2(consulta: str, tema: str | None, k: int = 3) -> list[Trecho]:
     """Busca por significado com embeddings; usa B1 se o modelo falhar."""
+    global B2_ERRO
     if k <= 0:
         return []
     if not _carregar_b2():

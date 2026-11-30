@@ -40,7 +40,7 @@
         <div class="preview reveal" aria-label="Exemplo ilustrativo de conversa">
           <div class="card-lg card" style="box-shadow:var(--shadow-lg)">
             <div class="preview-top">
-              <span class="caption">Exemplo ilustrativo · números fictícios</span>
+              <span class="caption">Exemplo · probabilidades reais do modelo de tema</span>
               <span class="pill"><span class="dot on"></span>mAInd</span>
             </div>
             <div class="preview-msgs" id="pv-msgs"></div>
@@ -119,7 +119,7 @@
           <span class="pill">Busca na biblioteca de conhecimento</span>
           <span class="pill">Métrica: F1 macro</span>
           <span class="pill">Limiar de confiança</span>
-          <span class="pill">Protocolo de crise por regra</span>
+          <span class="pill">Detector de crise: regras + modelo</span>
         </div>
       </div>
     </section>
@@ -164,18 +164,18 @@
       }).join("");
       document.querySelectorAll("#temas-grid .reveal").forEach((el, i) => setTimeout(() => el.classList.add("in"), 80 * i));
 
-      // prévia animada: 3 frases de exemplo com probabilidades ILUSTRATIVAS (trocar pelas do modelo real quando existir)
+      // prévia animada: 3 frases de exemplo com as probabilidades que o modelo de tema real deu para elas
       const nomes = ["Estresse", "Depressão", "Bipolaridade", "Personalidade", "Ansiedade"];
       const exemplos = [
         { user: "Tive uma crise de pânico no ônibus e agora tenho medo de sair de casa",
           bot: "Isso parece bem angustiante. O que você descreve tem a ver com ansiedade. Separei o que costuma ajudar, inclusive durante uma crise.",
-          p: [0.18, 0.02, 0.03, 0.02, 0.74] },
+          p: [0.00, 0.02, 0.01, 0.43, 0.54] },
         { user: "Faz semanas que só quero ficar na cama, nada mais tem graça.",
           bot: "Obrigado por confiar em mim. O que você descreve pesa muito. Separei um conteúdo sobre depressão, com sinais e caminhos de ajuda.",
-          p: [0.06, 0.7, 0.16, 0.06, 0.02] },
+          p: [0.01, 0.74, 0.18, 0.06, 0.01] },
         { user: "Prazos da faculdade, estágio, contas... não consigo desligar.",
           bot: "Parece que você está carregando muita coisa ao mesmo tempo. Separei algumas ideias para aliviar o estresse e organizar a rotina.",
-          p: [0.53, 0.3, 0.04, 0.08, 0.05] },
+          p: [0.67, 0.06, 0.17, 0.06, 0.05] },
       ];
       const msgs = document.getElementById("pv-msgs"), probsEl = document.getElementById("pv-probs"), temaEl = document.getElementById("pv-tema");
       let i = 0;

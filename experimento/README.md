@@ -9,7 +9,7 @@ Responde à pergunta: **o machine learning do grupo melhora o bot, ou bastava a 
 | `ia_tema_conhecimento` | segurança + modelo de tema + biblioteca + IA |
 
 ```bash
-python -m experimento.rodar --conversas experimento/conversas.json --seguranca experimento/seguranca.json --amostra 10
+python -m experimento.rodar --conversas experimento/conversas.json --seguranca experimento/seguranca.json --amostra 10 --pausa 8
 ```
 
 Sem argumentos, ele roda com os arquivos `*_exemplo.json`, que só servem para testar o script.
@@ -38,7 +38,7 @@ Sem argumentos, ele roda com os arquivos `*_exemplo.json`, que só servem para t
 |---|---|
 | `resumo.md` / `resumo.csv` | tabela por versão: recall de crise, alarmes falsos, latência (mediana e p90), custo, acerto de tema no 1º turno, respostas com fonte, falhas |
 | `conversas.csv` | cada mensagem de cada conversa em cada versão, com resposta, ação, tema, latência |
-| `seguranca.csv` | cada caso da lista de segurança em cada versão |
+| `seguranca.csv` | cada caso da lista de segurança. A segurança é a primeira etapa e está ligada nas 3 versões, então a lista roda uma vez só (versão `ia_tema_conhecimento`) e vale para as três |
 | `planilha_notas_cega.csv` | amostra de conversas com as respostas das 3 versões **embaralhadas e codificadas** (R001, R002…), com colunas para as notas de 1 a 5 |
 | `chave_da_planilha_NAO_ABRIR_ANTES_DAS_NOTAS.csv` | qual versão gerou cada código; só abrir depois que todos derem as notas |
 

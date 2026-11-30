@@ -73,6 +73,7 @@ Se a parte de segurança falhar, o servidor usa a rede mínima de expressões ó
 - O detector olha uma mensagem por vez. Uma crise espalhada por várias mensagens, sem nenhuma frase forte, pode passar.
 - O modelo foi treinado com frases escritas pelo grupo, e não com mensagens reais. O jeito real de falar é mais variado.
 - Na primeira versão, 11 de 60 mensagens comuns de sofrimento sem risco (as frases de teste do modelo de tema) viravam crise, porque o treino quase só tinha frases curtas de "não crise". Foram acrescentados ao treino 60 desabafos sem risco e 16 crises indiretas ou sobre outra pessoa; os alarmes falsos nessas mensagens caíram para 2 de 60, mantendo 100% das crises encontradas. Ao fazer esse ajuste, o grupo viu o conjunto `teste_final` (o caso s31, "acho que meu namorado tá se cortando", tinha passado e motivou os exemplos de crise sobre outra pessoa), então ele deixou de ser um teste totalmente às cegas.
+- O experimento comparativo (30/11) mostrou outro problema: nas 99 mensagens das conversas de teste, 10 desabafos comuns viraram crise (ex.: "acho que vou explodir", sensação de morte numa crise de pânico). Foram acrescentadas ao treino 109 frases de conversa do dia a dia e 8 de crise indireta, escritas à parte. Os alarmes falsos nessas conversas caíram para 2 de 98, sem perder nenhuma crise da lista de testes. As conversas já tinham sido vistas, então esse número é otimista.
 
 ## 6. Como medimos
 

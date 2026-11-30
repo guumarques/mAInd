@@ -1,18 +1,21 @@
 # Servidor e testes. Bibliotecas dos modelos de cada parte entram aqui também.
-fastapi==0.115.12
-uvicorn==0.34.0
-python-dotenv==1.0.1
-pytest==8.3.5
-httpx==0.28.1
+# Testado com Python 3.13 e 3.15. Versões mínimas em vez de fixas, para instalar em qualquer
+# Python recente; o scikit-learn é fixo porque os modelos salvos (.joblib) foram gerados com ele.
+fastapi>=0.115
+uvicorn>=0.30
+python-dotenv>=1.0
+pytest>=8.0
+httpx>=0.27
 
 # Modelos (servidor/partes/, modelos/, ml/)
-pandas==2.2.3
+pandas>=2.2
 scikit-learn==1.9.1
-joblib==1.4.2
+joblib>=1.4
 
 # Planilha de notas da avaliação (experimento/avaliacao/)
-openpyxl==3.1.5
+openpyxl>=3.1
 
-# Biblioteca de conhecimento
-PyYAML==6.0.2
-sentence-transformers==3.4.1
+# Biblioteca de conhecimento (conhecimento/). O sentence-transformers instala o PyTorch (~1 GB)
+# e baixa o modelo de embeddings na primeira vez; sem ele, a busca cai sozinha para TF-IDF.
+PyYAML>=6.0
+sentence-transformers>=3.4

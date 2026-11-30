@@ -2,8 +2,9 @@
 
 Entrada: regras para o que é dito com todas as letras + um modelo (TF-IDF de caracteres e
 regressão logística) para o que é dito de forma indireta. A regra decide primeiro; se ela não
-pegar, decide o modelo. O limiar do modelo é baixo de propósito: deixar passar uma crise é
-o pior erro, então aceitamos alguns alarmes falsos.
+pegar, decide o modelo. O limiar do modelo é o maior (até 0,5) que ainda encontra todas
+as crises do conjunto de desenvolvimento: deixar passar uma crise é o pior erro, então aceitamos
+alguns alarmes falsos.
 
 Saída: regras que barram diagnóstico, nome de remédio ou dose, promessa de resultado e
 resposta longa demais.

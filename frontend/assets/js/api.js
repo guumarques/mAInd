@@ -40,7 +40,8 @@ Ele NÃO é o modelo do projeto, e a interface deixa isso visível. */
       ansiedade: "Isso parece bem angustiante. O que você descreve tem a ver com ansiedade. Separei o que costuma ajudar, inclusive durante uma crise.",
     },
     pedir_detalhes: "Quero entender melhor para te ajudar. Pode me contar um pouco mais? Por exemplo: há quanto tempo está assim e o que mais tem pesado no seu dia?",
-    crise: "Sinto muito que você esteja passando por isso. Você não está sozinho e merece ajuda agora. Ligue para o CVV no 188 (gratuito, 24h) ou acesse cvv.org.br. Em emergência, ligue 192.",
+    // mesmo texto de servidor/textos.py (RESPOSTA_CRISE), aprovado no protocolo de crise
+    crise: "Obrigado por me contar. Sinto muito que você esteja passando por isso, e você não precisa enfrentar esse momento sem apoio. O mais importante agora é falar com uma pessoa: ligue para o CVV no 188 (gratuito, 24 horas) ou converse pelo chat em cvv.org.br. Se você estiver em perigo agora ou já tiver se machucado, ligue 192 (SAMU) ou vá ao pronto-socorro mais próximo. Se isso estiver acontecendo com alguém próximo, fique perto dessa pessoa e procurem esses contatos juntos. Eu sou uma IA e não substituo esse apoio, mas continuo aqui com você.",
   };
 
   const SAUDACAO = /^(oi+|ol[aá]+|e a[ií]|opa|hey|hello|bom dia|boa tarde|boa noite|tudo bem\??|tudo bom\??)[\s!.,?]*$/i;
@@ -165,7 +166,11 @@ Ele NÃO é o modelo do projeto, e a interface deixa isso visível. */
           return await enviarAoServidor(texto, sessaoId, cb);
         } catch (e) {
           if (e instanceof ErroAmigavel) throw e;
-          this.modo = "demo";   // servidor caiu ou não respondeu a tempo
+          // Falha no meio da resposta: se o servidor ainda está no ar, foi um problema pontual
+          // (rede, IA lenta) e a pessoa tenta de novo. Só cai na demonstração se ele saiu do ar.
+          if ((await this.verificar()) === "servidor") {
+            throw new ErroAmigavel("Tive um problema para responder agora. Pode tentar de novo?");
+          }
         }
       }
       await new Promise((res) => setTimeout(res, 450 + Math.random() * 400));   // latência simulada
@@ -176,6 +181,15 @@ Ele NÃO é o modelo do projeto, e a interface deixa isso visível. */
         cb.onTexto && cb.onTexto(palavra + " ");
       }
       return r;
+    },
+
+    /* Mensagens guardadas de uma conversa (para reabrir depois de recarregar a página). */
+    async historico(sessaoId) {
+      if (this.modo !== "servidor" || !sessaoId) return null;
+      try {
+        const r = await fetch(`${cfg.API_URL}/api/sessao/${encodeURIComponent(sessaoId)}`);
+        return r.ok ? (await r.json()).mensagens : null;
+      } catch { return null; }
     },
 
     async apagar(sessaoId) {

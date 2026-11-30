@@ -17,7 +17,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const STATUS_TXT = { ok: "", falhou: "falhou", desligada: "desligada", pulada: "pulada" };
 
+  // A conversa é lembrada neste navegador, para o botão "Apagar conversa" continuar funcionando
+  // depois de recarregar a página (cuidados éticos: a pessoa apaga quando quiser).
   let sessaoId = null;
+  try { sessaoId = localStorage.getItem("maind_sessao"); } catch {}
+  function guardarSessao(id) {
+    sessaoId = id || null;
+    try { id ? localStorage.setItem("maind_sessao", id) : localStorage.removeItem("maind_sessao"); } catch {}
+  }
   let ocupado = false;
   const historico = [];
 
@@ -34,6 +41,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (b) { input.value = b.textContent; autosize(); enviar(); }
   });
 
+  // aviso inicial: aparece até a pessoa clicar em "Entendi" (lembrado só neste navegador)
+  const aviso = $("aviso");
+  let avisoVisto = false;
+  try { avisoVisto = localStorage.getItem("maind_aviso_ok") === "1"; } catch {}
+  if (!avisoVisto && aviso && typeof aviso.showModal === "function") {
+    aviso.showModal();
+    aviso.addEventListener("close", () => {
+      try { localStorage.setItem("maind_aviso_ok", "1"); } catch {}
+      input.focus();
+    });
+    aviso.addEventListener("cancel", (e) => e.preventDefault());   // Esc não fecha: precisa clicar
+  }
+
   // painel aberto por padrão no desktop, fechado em telas menores
   function setPanel(on) {
     shell.classList.toggle("panel-off", !on);
@@ -46,7 +66,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   resetBtn.addEventListener("click", async () => {
     if (ocupado) return;
     await MaindAPI.apagar(sessaoId);
-    sessaoId = null; historico.length = 0;
+    guardarSessao(null); historico.length = 0;
     inner.querySelectorAll(".msg").forEach((m) => m.remove());
     $("empty").style.display = "";
     limparPainel();
@@ -170,7 +190,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let r;
     try {
       r = await MaindAPI.enviar(texto, sessaoId, {
-        onAnalise: (a) => { if (a.sessao_id) sessaoId = a.sessao_id; atualizarPainel(texto, a, false); },
+        onAnalise: (a) => { if (a.sessao_id) guardarSessao(a.sessao_id); atualizarPainel(texto, a, false); },
         onTexto: (p) => garantirBot().escrever(p),
         onSubstituir: (t) => garantirBot().substituir(t),
       });
@@ -180,7 +200,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       garantirBot().substituir(msg);
     }
     if (!bot) garantirBot().substituir(r.resposta);
-    sessaoId = r.sessao_id || sessaoId;
+    guardarSessao(r.sessao_id || sessaoId);
     if (r.demo || MaindAPI.modo !== "servidor") atualizarStatus();
     bot.finalizar(r);
     if (r.acao !== "erro") atualizarPainel(texto, r, true);
@@ -264,5 +284,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         : `${esc(r.tema.nome)} ${(r.confianca * 100).toFixed(0)}%`;
       return `<div class="item"><span title="${esc(texto)}">${esc(texto)}</span><span>${lado}</span></div>`;
     }).join("");
+  }
+  // reabre a conversa guardada (se o servidor ainda a tiver)
+  if (sessaoId) {
+    const anteriores = await MaindAPI.historico(sessaoId);
+    if (anteriores && anteriores.length) {
+      $("empty").style.display = "none";
+      for (const m of anteriores) {
+        if (m.papel === "usuario") msgUsuario(m.texto);
+        else { const b = msgBot(); b.substituir(m.texto); b.finalizar({ acao: "conversa", trechos: [] }); }
+      }
+    } else if (MaindAPI.modo === "servidor") {
+      guardarSessao(null);   // o servidor não tem mais essa conversa (apagada ou expirada)
+    }
   }
 });
