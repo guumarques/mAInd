@@ -8,8 +8,9 @@ classificar (`modelos/tema/traducao.py`). No teste com 60 frases em português, 
 sem tradução e 0,86 com tradução. Se a tradução falhar, o texto original é classificado assim
 mesmo; a confiança costuma sair baixa e o bot pede mais detalhes em vez de seguir com o tema.
 
-A mensagem anterior da pessoa entra junto, para respostas curtas ("e não consigo dormir")
-herdarem o contexto.
+As últimas mensagens da pessoa entram junto (`JANELA`, contando a atual), para respostas curtas
+("e não consigo dormir") herdarem o contexto. São só as mensagens da pessoa, não as do bot. A
+janela é curta de propósito: se a pessoa muda de assunto, o tema acompanha em poucas mensagens.
 """
 from pathlib import Path
 
@@ -29,9 +30,12 @@ _classes = [str(c) for c in _modelo.classes_]
 assert set(_classes) <= set(TEMAS), f"modelo tem temas fora de TEMAS: {set(_classes) - set(TEMAS)}"
 
 
+JANELA = 3  # mensagens da pessoa lidas pelo modelo, contando a atual
+
+
 def _texto(mensagem: str, historico: list[Mensagem]) -> str:
     anteriores = [m.texto for m in historico if m.papel == "usuario" and m.texto.strip()]
-    return f"{anteriores[-1]}\n{mensagem}" if anteriores else mensagem
+    return "\n".join(anteriores[-(JANELA - 1):] + [mensagem]) if JANELA > 1 else mensagem
 
 
 def classificar(mensagem: str, historico: list[Mensagem]) -> ResultadoTema:

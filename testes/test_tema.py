@@ -35,9 +35,12 @@ def test_sem_traducao_ainda_responde():
     assert r.tema in TEMAS and 0 <= r.confianca <= 1
 
 
-def test_usa_a_mensagem_anterior_da_pessoa():
-    historico = [Mensagem("usuario", "primeira"), Mensagem("bot", "resposta"), Mensagem("usuario", "segunda")]
-    assert tema._texto("terceira", historico) == "segunda\nterceira"
+def test_usa_as_ultimas_mensagens_da_pessoa():
+    historico = [Mensagem("usuario", "primeira"), Mensagem("bot", "resposta"), Mensagem("usuario", "segunda"),
+                 Mensagem("bot", "resposta"), Mensagem("usuario", "terceira")]
+    assert tema.JANELA == 3
+    assert tema._texto("quarta", historico) == "segunda\nterceira\nquarta"
+    assert tema._texto("segunda", historico[:2]) == "primeira\nsegunda"
     assert tema._texto("única", []) == "única"
 
 
