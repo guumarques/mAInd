@@ -64,7 +64,7 @@ Ao terminar: liste o que mudou e como eu testo.
 
 ## F3 · Integração (RF-03, D8, D9)
 
-- [ ] **T-3.1 🤖** Trocar o provisório em `servidor/partes/conhecimento.py` pela busca escolhida, mantendo a assinatura; `PROVISORIO = False`; `DESCRICAO` preenchida. · *Pronto quando:* `python -m servidor` responde com trechos reais.
+- [x] **T-3.1 🤖** Trocar o provisório em `servidor/partes/conhecimento.py` pela busca escolhida, mantendo a assinatura; `PROVISORIO = False`; `DESCRICAO` preenchida. · *Pronto quando:* `python -m servidor` responde com trechos reais.
 - [ ] **T-3.2 🤖** `testes/test_conhecimento.py` conforme D8. · *Pronto quando:* `python -m pytest` passa.
 - [ ] **T-3.3 👤** Testar nos perfis `completo`, `ia_tema_conhecimento` e com a parte desligada. Avisar o **Integrante 5** e o **Integrante 4** que a versão real entrou. · *Pronto quando:* os três avisados e o painel "Análise do modelo" mostra a descrição.
 

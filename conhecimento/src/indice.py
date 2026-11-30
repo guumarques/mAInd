@@ -36,6 +36,8 @@ def _carregar_b2():
 
     if B2_VETORES is not None:
         return True
+    if B2_ERRO is not None:
+        return False
 
     assinatura = _assinatura_corpus()
     try:
@@ -81,15 +83,19 @@ def buscar_b2(consulta: str, tema: str | None, k: int = 3) -> list[Trecho]:
     if not indices:
         return []
 
-    consulta_vetor = B2_MODELO.encode(
-        [consulta],
-        normalize_embeddings=True,
-        show_progress_bar=False,
-    )
-    vetores = B2_VETORES[indices]
-    pontuacoes = cosine_similarity(consulta_vetor, vetores).ravel()
-    ordem = np.argsort(-pontuacoes)
-    return [TRECHOS[indices[posicao]] for posicao in ordem[:k]]
+    try:
+        consulta_vetor = B2_MODELO.encode(
+            [consulta],
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+        vetores = B2_VETORES[indices]
+        pontuacoes = cosine_similarity(consulta_vetor, vetores).ravel()
+        ordem = np.argsort(-pontuacoes)
+        return [TRECHOS[indices[posicao]] for posicao in ordem[:k]]
+    except Exception as erro:
+        B2_ERRO = erro
+        return buscar_b1(consulta, tema, k)
 
 
 def _indices_por_tema(tema: str | None) -> list[int]:
@@ -115,3 +121,6 @@ def buscar_b1(consulta: str, tema: str | None, k: int = 3) -> list[Trecho]:
     pontuacoes = cosine_similarity(consulta_vetor, matriz).ravel()
     ordem = np.argsort(-pontuacoes)
     return [TRECHOS[indices[posicao]] for posicao in ordem[:k]]
+
+
+_carregar_b2()
