@@ -79,7 +79,7 @@ Ao terminar: liste o que mudou e como eu testo.
 ## F5 · Exercícios, demo e plano B (RF-06, RF-07)
 
 - [x] **T-5.1 🤖+👤** `exercicios.md`: respiração e atenção ao presente, passo a passo, acolhedor, de fonte confiável. Você revisa e outra pessoa também. · *Pronto quando:* 2 exercícios com fonte e revisão. *(2 exercícios com fonte OMS em `biblioteca/exercicios.md`; `revisado_por` segue vazio conforme decisão T-1.9.)*
-- [ ] **T-5.2 🤖** Incluir exercícios no índice e no gabarito (≥ 3 perguntas de pedido de exercício). · *Pronto quando:* a busca devolve o exercício certo.
+- [x] **T-5.2 🤖** Incluir exercícios no índice e no gabarito (≥ 3 perguntas de pedido de exercício). · *Pronto quando:* a busca devolve o exercício certo.
 - [ ] **T-5.3 👤** Alinhar com **Integrante 5** como os exercícios aparecem no site. · *Pronto quando:* combinado anotado.
 - [ ] **T-5.4 👤** `demo/roteiro.md`: ordem, falas, 1 caso de crise, 1 caso "pedir detalhes", 1 de exercício. · *Pronto quando:* lido em voz alta com o tempo contado.
 - [ ] **T-5.5 👤** Gravar o **vídeo do plano B** e salvar conversas de exemplo. **Só com o sistema estável (Integrante 5).**
