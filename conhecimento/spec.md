@@ -109,7 +109,7 @@ Diagnóstico; conteúdo clínico; qualquer texto sem fonte; login, ataques, app 
 
 ## 11. Questões em aberto
 
-- [ ] "Solidão" entra no modelo de tema? (decidir com o Integrante 1)
+- [x] "Solidão" entra no modelo de tema? (decidir com o Integrante 1)
 - [ ] Como marcar exercícios no `Trecho`, que não tem campo de tipo? (decidir com 4 e 5)
 - [ ] Embeddings pré-treinados contam como "modelo do grupo" para o professor? (levar à mentoria)
 - [ ] O PDF recomenda grupos de até 4 e vocês são 5; vale confirmar com o professor.
@@ -120,3 +120,13 @@ Diagnóstico; conteúdo clínico; qualquer texto sem fonte; login, ataques, app 
 - O conteúdo compartilhado fica em `conhecimento/biblioteca/`.
 - `frontend/assets/js/temas.js` será gerado a partir da biblioteca.
 - O formato atual de `Trecho` e a assinatura de `buscar()` estão aprovados.
+
+### Decisão T-0.2
+
+- "Solidão" não entra no modelo de classificação supervisionada de tema (mantendo os 5 temas em `servidor/contratos.py`). Fica apenas como conteúdo informativo na biblioteca (`conhecimento/biblioteca/solidao.md`, RF-01) e recuperável pela busca (`RF-03`).
+- A base de dados limpa pelo Integrante 1 chegará no meio do projeto (Fase 4); até o recebimento, o Integrante 3 utiliza `legado/data_to_be_cleansed.csv` como ponto de partida para EDA e clustering (D6, T-4.1).
+
+### Decisão T-0.3
+
+- Exercícios são marcados com o prefixo "Exercício:" no título do trecho.
+- O bot oferece exercícios quando a intenção classificada pelo Integrante 4 for `pedir_exercicio`.

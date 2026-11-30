@@ -106,6 +106,8 @@ Pipeline no notebook `03_clustering.ipynb`:
 ### D7 · Exercícios (RF-06)
 Entram na biblioteca (`exercicios.md`) como trechos com `tema: null`. Como `Trecho` não tem campo de tipo, use o prefixo "Exercício:" no título. **Confirmar com 4 e 5** antes de depender disso. A busca deve devolvê-los quando a consulta pedir exercício, então inclua casos de exercício no gabarito.
 
+- **Decisão T-0.3:** o Integrante 4 oferecerá exercícios pela intenção `pedir_exercicio`; o prefixo "Exercício:" no título marca o trecho.
+
 ### D8 · Testes automáticos
 `testes/test_conhecimento.py`:
 - `buscar` devolve ≤ k trechos, todos com `titulo`, `texto`, `fonte_url`.
