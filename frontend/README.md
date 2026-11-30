@@ -15,7 +15,7 @@ Sem servidor, o chat entra em **modo demonstração**: um classificador simples 
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Apresentação, como funciona, temas, fluxo do projeto e faixa do CVV |
-| `chat.html` | Conversa. Com `chat.html?analise=1`, mostra também o painel de bastidores "Análise do modelo" (tema, probabilidades, limiar, decisão, etapas com tempo de cada uma). Sem o parâmetro, quem conversa não vê tema nem porcentagens, para não soar como diagnóstico |
+| `chat.html` | Conversa + painel "Análise do modelo" (decisão do bot e probabilidade de cada tema, com o limiar). Na conversa não aparece rótulo de tema nem porcentagem, para não soar como diagnóstico |
 | `tema.html?t=<id>` | Página de conteúdo de um tema: `ansiedade`, `depressao`, `estresse`, `bipolaridade`, `personalidade`, `solidao` |
 
 ## Estrutura
