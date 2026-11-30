@@ -14,6 +14,14 @@ python -m experimento.rodar --conversas experimento/conversas.json --seguranca e
 
 Sem argumentos, ele roda com os arquivos `*_exemplo.json`, que só servem para testar o script.
 
+Para comparar quantas mensagens da pessoa o modelo de tema lê (a janela), sem chamar a IA e com poucas traduções em lote:
+
+```bash
+python -m experimento.avaliar_janela_tema --janelas 1 2 3 4
+```
+
+O resultado e a escolha (3 mensagens) estão na seção 6 de `docs/relatorio.md`.
+
 ## Entradas
 
 **Conversas de teste** (as mesmas da avaliação com pessoas):

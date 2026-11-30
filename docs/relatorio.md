@@ -117,6 +117,8 @@ Dataset *Mental Health* do Kaggle: 10.000 registros, 14 colunas, risco baixo (17
 
 Por isso o sistema traduz a mensagem antes de classificar (`modelos/tema/traducao.py`). Se a tradução falhar, o texto original é classificado assim mesmo, e a confiança baixa faz o bot pedir mais detalhes.
 
+**Contexto da conversa.** O modelo lê as **últimas 3 mensagens da pessoa** (a atual e as duas anteriores), e não as do bot. Assim, uma resposta curta como "e não consigo dormir" herda o assunto. A janela é curta de propósito: se a pessoa muda de assunto, o tema acompanha em poucas mensagens. A conversa inteira (até 20 mensagens) quem usa é a IA, para escrever a resposta. A escolha da janela está na seção 6.
+
 **Limiar de confiança.** O modelo sempre escolhe um tema, mesmo sem certeza. Nas frases em português com tradução:
 
 | Limiar | Bot segue com o tema | Acerta quando segue |
@@ -225,6 +227,16 @@ Duas observações:
 
 - **A intenção não entra na comparação.** As três versões seguem o desenho original do experimento. A versão do site (`completo`) também tem o modelo de intenção, que faz o bot pular o tema em mensagens como "oi" e "obrigado". Sem ele, nas versões com tema, "oi" chegou a ser classificado como ansiedade.
 - **Pedidos de exercício.** Nesta rodada, eles ainda buscavam só dentro do tema e não achavam os exercícios guiados. Isso foi corrigido depois: o pedido de exercício agora busca na biblioteca inteira.
+- **Quantas mensagens o modelo de tema lê.** Nesta rodada ele lia a mensagem atual e a anterior. Num teste manual, uma conversa sobre sobrecarga no trabalho ("não consigo comer direito", "durmo picado, sem energia") virou depressão com 51%, porque a primeira mensagem, que falava do trabalho, já tinha saído da leitura. O grupo comparou janelas nas mesmas 40 conversas, só com o modelo de tema (`python -m experimento.avaliar_janela_tema --janelas 1 2 3 4`, traduções em lote):
+
+  | Mensagens lidas | Bot segue com o tema | Acerta quando segue | Acerta no total |
+  |---:|---:|---:|---:|
+  | 1 (só a atual) | 40 de 82 | 60% | 45% |
+  | 2 (usada na rodada) | 41 de 82 | 93% | 63% |
+  | **3 (versão entregue)** | **46 de 82** | **93%** | **71%** |
+  | 4 | 46 de 82 | 93% | 71% |
+
+  Com 3 mensagens, o bot segue com o tema mais vezes sem errar mais; 4 não acrescenta nada. Na conversa do teste manual, depressão caiu para 45% e estresse subiu de 16% para 35%: abaixo do limiar, o bot pede mais detalhes em vez de seguir com depressão. O 93% daqui é maior que o 88% da rodada porque usa o detector novo e tradução em lote; a comparação justa é entre as linhas da tabela. Ressalva: a janela foi escolhida olhando as conversas de teste.
 
 ## 7. Avaliação com pessoas
 
