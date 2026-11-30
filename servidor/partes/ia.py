@@ -20,6 +20,7 @@ funcionando em quem ainda não tem chave (o painel mostra "provisória").
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 from collections.abc import Iterator
@@ -55,6 +56,10 @@ _TENTAR_RESERVA = {429, 500, 503}
 _PRAZO_INICIO_S = 8.0
 
 _custo_ultima: float | None = None
+# False quando a última resposta terminou antes da hora (sem finishReason STOP): quem chama
+# descarta o pedaço final, que pode ter parado no meio de uma frase.
+ultima_completa: bool = True
+log = logging.getLogger("maind.ia")
 modelo_ultima: str | None = None   # qual modelo respondeu de fato (principal ou reserva)
 
 
@@ -118,6 +123,8 @@ def _erro(codigo: int, texto: str) -> FalhaDaIA:
 
 
 def _stream(cliente: httpx.Client, modelo: str, corpo: dict) -> Iterator[str]:
+    global ultima_completa
+    fim = None
     with cliente.stream("POST", _URL.format(modelo=modelo), json=corpo,
                         headers={"x-goog-api-key": _CHAVE}) as r:
         if r.status_code != 200:
@@ -138,12 +145,18 @@ def _stream(cliente: httpx.Client, modelo: str, corpo: dict) -> Iterator[str]:
                         yield parte["text"]
                 if c.get("finishReason") in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII"):
                     raise FalhaDaIA(f"a IA recusou responder ({c['finishReason']})")
+                fim = c.get("finishReason") or fim
+    if fim != "STOP":
+        ultima_completa = False
+        log.warning("resposta da IA terminou antes da hora (finishReason=%s)", fim)
 
 
 def gerar(historico: list[Mensagem], orientacoes: Orientacoes, timeout_s: float) -> Iterator[str]:
     global _custo_ultima, modelo_ultima
+    global ultima_completa
     _custo_ultima = None
     modelo_ultima = None
+    ultima_completa = True
     if PROVISORIO:
         yield from _gerar_provisorio(orientacoes)
         return

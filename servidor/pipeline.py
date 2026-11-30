@@ -289,6 +289,11 @@ class Pipeline:
                     yield "texto", frase
                 if barrada:
                     break
+            # Se a IA parou antes da hora, o pedaço final pode ter sido cortado no meio de uma
+            # frase ("Quer tentar um exercício bem"): a resposta termina na última frase completa.
+            if buffer.strip() and aprovado.strip() and getattr(p.ia, "ultima_completa", True) is False:
+                log.warning("pedaço final descartado: resposta da IA incompleta")
+                buffer = ""
             if not barrada and buffer.strip():
                 if revisar_e_emitir(buffer):
                     yield "texto", buffer

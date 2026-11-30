@@ -185,3 +185,17 @@ def test_sem_guardar_conversas_nada_vai_para_o_disco(tmp_path, falsas):
     assert len(p.memoria.historico(r["sessao_id"])) == 4
     import sqlite3
     assert sqlite3.connect(banco).execute("SELECT COUNT(*) FROM mensagens").fetchone()[0] == 0
+
+
+def test_resposta_cortada_pela_ia_termina_na_ultima_frase_completa(pipeline, falsas):
+    # A IA às vezes encerra a resposta antes da hora; o pedaço final não pode aparecer cortado.
+    falsas.resposta_ia = "Isso parece muito difícil. Quer tentar um exercício bem"
+    pipeline.partes.ia.ultima_completa = False
+    r = pipeline.responder("ando muito ansioso com tudo")
+    assert r["resposta"] == "Isso parece muito difícil."
+
+
+def test_resposta_completa_mantem_o_final_sem_ponto(pipeline, falsas):
+    falsas.resposta_ia = "Isso parece muito difícil. Estou aqui com você"
+    r = pipeline.responder("ando muito ansioso com tudo")
+    assert r["resposta"] == "Isso parece muito difícil. Estou aqui com você"
