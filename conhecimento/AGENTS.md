@@ -13,6 +13,7 @@ Stack: Python 3.11+, FastAPI (servidor), HTML/CSS/JS puros (site), pytest.
 3. Siga o critério de pronto da tarefa. Ao terminar, marque `[x]` no `tasks.md` e diga o que mudou e como testar.
 4. Se a tarefa exigir uma decisão que está em "Questões em aberto" no spec, **pare e pergunte**.
 5. Se a spec e o código divergirem, aponte a divergência em vez de escolher sozinho.
+6. A cada task concluída, marque o checkbox `[x]` no `tasks.md` e faça o commit apenas dos arquivos daquela task (no estilo `tipo(conhecimento): descrição`), após verificar que passou.
 
 ## Onde mexer
 
